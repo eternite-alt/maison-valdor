@@ -1,0 +1,414 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>MAISON VALD'OR — Private Bullion &amp; Global Gold Intelligence</title>
+
+  <!-- Google Fonts: Cinzel / Cormorant Garamond (Regal Editorial), Plus Jakarta Sans (Modern UI), JetBrains Mono (Tabular Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            ivory: '#FAF7F0',
+            silk: '#F3EDE0',
+            line: '#E5DCC8',
+            sovereign: {
+              950: '#091529',
+              900: '#0F213B',
+              800: '#162E52',
+              700: '#1F3F6E',
+            },
+            gold: {
+              50: '#FDF9EE',
+              100: '#F8EED3',
+              200: '#EED89F',
+              300: '#E3BF6B',
+              400: '#D4A543',
+              500: '#B88728',
+              600: '#9A6D1B',
+              700: '#7B5412',
+            },
+            emeraldcorp: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              600: '#059669',
+              700: '#0B5E4F',
+              800: '#08473C',
+            },
+            ruby: {
+              50: '#FEF2F2',
+              600: '#DC2626',
+              700: '#B91C1C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+      /* Luminous Champagne Pearl & Silk Atmospheric Mesh (Zero Flatness) */
+      background-color: #FAF6EE;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 6% 12%, rgba(231, 196, 110, 0.28) 0%, rgba(231, 196, 110, 0) 64%),
+        radial-gradient(ellipse 52% 40% at 94% 18%, rgba(31, 63, 110, 0.11) 0%, rgba(31, 63, 110, 0) 60%),
+        radial-gradient(ellipse 58% 48% at 88% 66%, rgba(212, 165, 67, 0.20) 0%, rgba(212, 165, 67, 0) 65%),
+        radial-gradient(ellipse 50% 44% at 8% 88%, rgba(16, 143, 114, 0.11) 0%, rgba(16, 143, 114, 0) 62%),
+        linear-gradient(145deg, #FEFDF9 0%, #F6EFE1 38%, #F1E7D4 72%, #FAF6EE 100%);
+      background-attachment: fixed;
+      background-size: cover;
+      color: #0F213B;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    header, main, section, aside, footer {
+      max-width: 100%;
+    }
+
+    .tabular-nums {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Edge-to-edge safe padding for mobile screens */
+    .safe-x {
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+    }
+
+    /* Sculptural Royal Sapphire & Imperial Emerald Hero */
+    .sovereign-hero {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(235, 198, 108, 0.34) 0%, rgba(235, 198, 108, 0) 44%),
+        radial-gradient(circle at 14% 82%, rgba(18, 148, 118, 0.32) 0%, rgba(18, 148, 118, 0) 46%),
+        radial-gradient(circle at 50% -10%, rgba(255, 245, 212, 0.12) 0%, rgba(255, 245, 212, 0) 45%),
+        linear-gradient(135deg, #08152B 0%, #122C54 42%, #173863 70%, #0D353C 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient Glowing Gold Orbital Aura inside Hero */
+    .hero-orb-1 {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      top: -150px;
+      right: -80px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(235, 198, 108, 0.28) 0%, rgba(235, 198, 108, 0) 68%);
+      filter: blur(28px);
+      pointer-events: none;
+      animation: floatAura 11s ease-in-out infinite alternate;
+    }
+    .hero-orb-2 {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      bottom: -120px;
+      left: -60px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(22, 163, 130, 0.28) 0%, rgba(22, 163, 130, 0) 70%);
+      filter: blur(30px);
+      pointer-events: none;
+      animation: floatAura 14s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes floatAura {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(18px, -16px) scale(1.08); }
+    }
+
+    /* Sculptural Gold Glass Pedestal (Single Focal Anchor in Hero) */
+    .hero-pedestal {
+      background: linear-gradient(145deg, rgba(255, 248, 228, 0.16) 0%, rgba(212, 165, 67, 0.14) 52%, rgba(9, 21, 41, 0.25) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(243, 216, 152, 0.42);
+      border-radius: 28px;
+      box-shadow: 0 22px 48px -14px rgba(4, 10, 24, 0.55), inset 0 1px 0 rgba(255, 250, 232, 0.35);
+    }
+
+    /* Floating Capsule Ribbon (Overlaps Hero Curve — Zero Box Clutter) */
+    .floating-capsule {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 249, 240, 0.88) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 165, 67, 0.32);
+      box-shadow: 0 18px 46px -14px rgba(15, 33, 59, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* Soft Elevated Architectural Surface (No Heavy Grid Borders) */
+    .sculpted-sheet {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(252, 248, 240, 0.78) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 165, 67, 0.20);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -22px rgba(15, 33, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    /* Warm Champagne Sculpted Studio (Calculator & Vault) */
+    .vault-studio {
+      background: linear-gradient(160deg, rgba(255, 253, 248, 0.94) 0%, rgba(247, 236, 210, 0.72) 55%, rgba(255, 252, 244, 0.92) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(196, 152, 58, 0.32);
+      border-radius: 28px;
+      box-shadow: 0 22px 50px -20px rgba(154, 109, 27, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    /* Metallic Gold Foil Text & Shimmer */
+    .gold-foil-text {
+      background: linear-gradient(135deg, #FFF9E4 0%, #F5D580 42%, #DFAA42 78%, #FFF0C2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(9, 21, 41, 0.28));
+    }
+    .gold-foil-dark {
+      background: linear-gradient(135deg, #7B5412 0%, #C4932E 52%, #8C6115 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-bar-accent {
+      background: linear-gradient(90deg, #8F6418 0%, #ECCB78 48%, #FFF2C8 60%, #B88728 100%);
+    }
+
+    /* Glossy Metallic Gold Button with Light Sweep */
+    .btn-gold {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #B88728 0%, #E7C46E 50%, #9E711E 100%);
+      color: #091529;
+      box-shadow: 0 6px 18px -5px rgba(184, 135, 40, 0.52), inset 0 1px 0 rgba(255, 250, 232, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -6px rgba(184, 135, 40, 0.65);
+    }
+    .btn-gold:hover::after { left: 130%; }
+
+    .badge-emerald {
+      background: linear-gradient(135deg, #0C634E 0%, #168F72 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(167, 243, 208, 0.38);
+      box-shadow: 0 4px 12px -3px rgba(12, 99, 78, 0.45);
+    }
+
+    .table-head-navy {
+      background: linear-gradient(90deg, #0D203D 0%, #1B3B6B 52%, #112A4C 100%);
+      color: #F6E6BC;
+    }
+
+    .gold-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, rgba(184, 135, 40, 0) 0%, rgba(184, 135, 40, 0.42) 50%, rgba(184, 135, 40, 0) 100%);
+    }
+
+    /* Live Marquee Ticker Ribbon */
+    .ticker-wrap {
+      mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 36s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Floating Pill Mobile Dock (Replaces Flat Bottom Bar) */
+    .mobile-float-dock {
+      background: linear-gradient(135deg, rgba(12, 28, 54, 0.94) 0%, rgba(20, 46, 84, 0.94) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(231, 196, 110, 0.38);
+      box-shadow: 0 14px 34px -8px rgba(7, 16, 33, 0.55);
+    }
+
+    /* Isolated horizontal scroll for tables */
+    .table-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Subtle animations */
+    @keyframes flashGreen { 0% { background-color: rgba(16, 185, 129, 0.25); } 100% { background-color: transparent; } }
+    @keyframes flashRed { 0% { background-color: rgba(220, 38, 38, 0.22); } 100% { background-color: transparent; } }
+    .flash-up { animation: flashGreen 0.85s ease-out; border-radius: 8px; }
+    .flash-down { animation: flashRed 0.85s ease-out; border-radius: 8px; }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.84); }
+    }
+    .live-dot { animation: pulseSoft 1.9s ease-in-out infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Print Executive Report */
+    @media print {
+      body { background: #FFFFFF !important; color: #0F213B !important; font-size: 11px !important; padding-bottom: 0 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .sculpted-sheet, .vault-studio, .floating-capsule { box-shadow: none !important; border: 1px solid #CBD5E1 !important; border-radius: 8px !important; }
+      table { width: 100% !important; border-collapse: collapse !important; }
+      th, td { border-bottom: 1px solid #E2E8F0 !important; padding: 6px 8px !important; }
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-12">
+
+  <!-- Print-Only Executive Letterhead -->
+  <div class="hidden print-only p-6 border-b-4 border-gold-500 mb-4">
+    <div class="flex justify-between items-end">
+      <div class="flex items-center gap-3">
+        <svg class="w-10 h-10 text-gold-600 shrink-0" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6">
+          <polygon points="20,2 38,20 20,38 2,20" />
+          <polygon points="20,6 34,20 20,34 6,20" stroke-opacity="0.55" />
+          <text x="20" y="24" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cinzel, Georgia, serif" font-size="11" font-weight="700" letter-spacing="1">MV</text>
+        </svg>
+        <div>
+          <h1 id="printBrandName" class="font-display text-2xl font-bold tracking-[0.18em] text-sovereign-900">MAISON VALD'OR</h1>
+          <p id="printBrandSub" class="text-xs text-slate-600 mt-0.5">Private Bullion &amp; Global Gold Intelligence — Laporan Resmi Harga Emas</p>
+        </div>
+      </div>
+      <div class="text-right text-xs text-slate-600">
+        <div id="printTimestamp" class="font-bold text-sovereign-900"></div>
+        <div id="printSource"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       1. LUMINOUS PEARL FLOATING GLASS NAVIGATION
+       =================================================================== -->
+  <header class="sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-white/80 backdrop-blur-xl border-b border-gold-400/25 shadow-[0_6px_24px_-12px_rgba(15,33,59,0.12)] no-print">
+    <div class="w-full max-w-[1380px] mx-auto safe-x py-2.5 sm:py-3 flex items-center justify-between gap-2">
+
+      <!-- Brand Crest (MAISON VALD'OR Diamond Filigree Monogram) -->
+      <a href="#beranda" class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 xl:flex-none group">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-sovereign-900 via-sovereign-800 to-emeraldcorp-800 border border-gold-400/80 flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-gold-300" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="20,3 37,20 20,37 3,20" />
+            <polygon points="20,7.5 32.5,20 20,32.5 7.5,20" stroke-opacity="0.5" />
+            <line x1="20" y1="0.5" x2="20" y2="4" stroke-opacity="0.7" />
+            <line x1="20" y1="36" x2="20" y2="39.5" stroke-opacity="0.7" />
+            <text x="20" y="23.5" text-anchor="middle" fill="#F5D580" stroke="none" font-family="Cinzel, Georgia, serif" font-size="10.5" font-weight="700" letter-spacing="0.8">MV</text>
+          </svg>
+        </div>
+        <div class="leading-tight min-w-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="navBrandName" class="font-display text-xs sm:text-xl font-extrabold tracking-[0.08em] sm:tracking-[0.16em] text-sovereign-900 leading-none truncate">MAISON VALD'OR</span>
+            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-gradient-to-r from-gold-100 to-gold-50 text-gold-700 border border-gold-300/70 shrink-0">Haute Bullion</span>
+          </div>
+          <p id="navBrandSub" class="hidden sm:block text-[11px] uppercase tracking-[0.14em] text-slate-500 font-semibold mt-0.5 truncate">Private Bullion &amp; Global Gold Intelligence</p>
+        </div>
+      </a>
+
+      <!-- Center Desktop Pill Nav -->
+      <nav class="hidden xl:flex items-center gap-1 p-1 rounded-full bg-silk/70 border border-gold-400/20 text-xs font-semibold text-slate-600 shrink-0">
+        <a href="#beranda" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-sovereign-900 hover:shadow-xs transition">Pasar Global</a>
+        <a href="#harga-merek" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-sovereign-900 hover:shadow-xs transition">Semua Merek</a>
+        <a href="#grafik" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-sovereign-900 hover:shadow-xs transition">Grafik &amp; Tren</a>
+        <a href="#kalkulator" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-sovereign-900 hover:shadow-xs transition">Brankas &amp; Kalkulator</a>
+        <a href="#wawasan" class="px-4 py-1.5 rounded-full hover:bg-white hover:text-sovereign-900 hover:shadow-xs transition">Wawasan</a>
+      </nav>
+
+      <!-- Right Controls (Capsule Geometries) -->
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <select id="currencySelector" onchange="changeDisplayCurrency()" title="Mata Uang Tampilan" class="min-h-[34px] sm:min-h-[38px] px-2 sm:px-3 rounded-full bg-ivory/90 border border-gold-400/30 text-[11px] sm:text-xs font-bold text-sovereign-900 focus:outline-none focus:border-gold-500 cursor-pointer">
+          <option value="IDR" selected>IDR</option>
+          <option value="USD">USD</option>
+          <option value="SGD">SGD</option>
+          <option value="MYR">MYR</option>
+        </select>
+
+        <button onclick="manualRefresh()" class="min-h-[34px] sm:min-h-[38px] px-2 sm:px-3 rounded-full bg-white/90 border border-gold-400/30 hover:border-gold-500 text-[11px] sm:text-xs font-bold text-sovereign-900 flex items-center gap-1 transition" title="Refresh Harga Live">
+          <svg id="refreshIcon" class="w-3.5 h-3.5 text-gold-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+          </svg>
+          <span id="countdownLabel" class="tabular-nums">30s</span>
+        </button>
+
+        <button onclick="openAlertModal()" class="relative min-h-[34px] sm:min-h-[38px] px-2 sm:px-3 rounded-full bg-gold-50 border border-gold-300/80 hover:bg-gold-100 text-gold-700 flex items-center gap-1 text-xs font-bold transition" title="Target Harga">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="hidden md:inline">Alert</span>
+          <span id="alertCountBadge" class="hidden w-4 h-4 rounded-full bg-emeraldcorp-700 text-white text-[10px] items-center justify-center font-bold">0</span>
+        </button>
+
+        <button onclick="openAdminModal()" class="min-h-[34px] sm:min-h-[38px] px-2.5 sm:px-3.5 rounded-full bg-sovereign-900 hover:bg-sovereign-800 text-gold-200 border border-gold-400/45 text-xs font-bold flex items-center gap-1.5 transition shadow-sm" title="Sinkronisasi Perusahaan">
+          <svg class="w-3.5 h-3.5 text-gold-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="hidden sm:inline">Sync Kantor</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       2. OPEN EDITORIAL SOVEREIGN HERO WITH ARCHITECTURAL WAVE CURVE
+       (No 3 Rigid Boxes — Breathing Typography + Single Sculpted Gold Pedestal)
+       =================================================================== -->
+  <section id="beranda" class="sovereign-hero w-full text-white pb-14 sm:pb-16">
+    <!-- Glowing Ambient Orbs -->
+    <div class="hero-orb-1"></div>
+    <div class="hero-orb-2"></div>
+
+    <div class="relative z-10 w-full max-w-[1380px] mx-auto safe-x pt-5 sm:pt-7 space-y-6">
+
+      <!-- Top Meta Bar: Live Pill + Clock + Global Market Sessions -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="heroStatusPill" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full badge-emerald text-[11px] font-bold tracking-wider uppercase">
+            <span id="heroStatusDot" class="w-2 h-2 
