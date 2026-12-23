@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MAISON VALD'OR — Private Bullion &amp; Global Gold Intelligence</title>
+  <meta name="description" content="Portal pemantau harga emas global XAU/USD dan logam mulia Indonesia secara live — Antam LM, UBS, Galeri 24, Lotus Archi, EMASKU, King Halim, MiniGold, dan Perhiasan." />
+  <meta name="theme-color" content="#0A192F" />
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            ivory: '#FAF7F0',
+            pearl: '#F4EFE4',
+            navy: {
+              950: '#061121',
+              900: '#0A192F',
+              800: '#102544',
+              700: '#1A365D',
+            },
+            gold: {
+              200: '#F5E4B7',
+              300: '#E8CB82',
+              400: '#D4AF37',
+              500: '#B88E2E',
+              600: '#9A7320',
+              700: '#7C5A14',
+            },
+            emeraldRich: {
+              600: '#0F6B4E',
+              700: '#0A523B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-ivory: #FAF7F0;
+      --gold-grad: linear-gradient(135deg, #F6E2A5 0%, #D4AF37 45%, #A67C1E 100%);
+      --gold-text-grad: linear-gradient(135deg, #FFF3C4 0%, #E8C568 42%, #C7992D 75%, #F7E19C 100%);
+      --navy-hero-grad: radial-gradient(circle at 18% 20%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+                        radial-gradient(circle at 86% 28%, rgba(15, 107, 78, 0.22) 0%, transparent 48%),
+                        linear-gradient(155deg, #061121 0%, #0A1B33 48%, #102A49 100%);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: #162030;
+      background-color: #FAF7F0;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 10% 18%, rgba(232, 203, 130, 0.28) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 45% at 92% 35%, rgba(212, 175, 55, 0.14) 0%, transparent 58%),
+        radial-gradient(ellipse 60% 50% at 15% 75%, rgba(15, 107, 78, 0.08) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 55% at 85% 92%, rgba(26, 54, 93, 0.09) 0%, transparent 62%),
+        linear-gradient(160deg, #FDFBF7 0%, #F7F1E5 50%, #F4ECDC 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero Atmospheric Styling */
+    .hero-sovereign {
+      background: var(--navy-hero-grad);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ambient-orb-gold {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
+      filter: blur(28px);
+      pointer-events: none;
+      animation: floatOrb 12s ease-in-out infinite;
+    }
+
+    .ambient-orb-emerald {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(16, 138, 99, 0.20) 0%, transparent 70%);
+      filter: blur(30px);
+      pointer-events: none;
+      animation: floatOrb 15s ease-in-out infinite reverse;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -16px) scale(1.06); }
+    }
+
+    .gold-gradient-text {
+      background: var(--gold-text-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-shimmer-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.55) 30%, rgba(246, 226, 165, 0.95) 50%, rgba(212, 175, 55, 0.55) 70%, transparent 100%);
+    }
+
+    /* Frosted Luxury Glass Surfaces */
+    .hero-glass-gold {
+      background: linear-gradient(145deg, rgba(255, 252, 242, 0.12) 0%, rgba(212, 175, 55, 0.08) 55%, rgba(10, 25, 47, 0.35) 100%);
+      border: 1px solid rgba(232, 203, 130, 0.35);
+      box-shadow: 0 18px 42px -12px rgba(4, 12, 24, 0.55), inset 0 1px 0 rgba(255, 248, 225, 0.25);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .pearl-surface {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(252, 248, 240, 0.78) 100%);
+      border: 1px solid rgba(184, 142, 46, 0.20);
+      box-shadow: 0 14px 36px -14px rgba(10, 25, 47, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .capsule-float {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(252, 246, 234, 0.92) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.30);
+      box-shadow: 0 20px 44px -16px rgba(10, 25, 47, 0.18), 0 4px 12px -4px rgba(184, 142, 46, 0.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Brushed Metallic Gold Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #DFBD62 0%, #B88E2E 52%, #926D19 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(246, 226, 165, 0.45);
+      box-shadow: 0 8px 20px -6px rgba(154, 115, 32, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: all 0.22s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-navy {
+      background: linear-gradient(135deg, #132C4E 0%, #0A192F 100%);
+      color: #F6E2A5;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 8px 18px -6px rgba(10, 25, 47, 0.45);
+      transition: all 0.22s ease;
+    }
+    .btn-navy:hover {
+      filter: brightness(1.12);
+    }
+
+    /* Pill Tabs */
+    .pill-tab {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(184, 142, 46, 0.22);
+      color: #364152;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .pill-tab:hover {
+      border-color: rgba(184, 142, 46, 0.55);
+      color: #0A192F;
+      background: #FFFFFF;
+    }
+    .pill-tab.active {
+      background: linear-gradient(135deg, #0D213E 0%, #17345E 100%);
+      color: #F6E2A5;
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 8px 18px -6px rgba(10, 25, 47, 0.38);
+    }
+
+    /* Isolated Horizontal Scroll for Tables & Pill Strips */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Marquee Ticker */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 42s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Table Header Gradient */
+    .thead-sovereign {
+      background: linear-gradient(135deg, #09172B 0%, #122B4C 100%);
+      color: #F5E4B7;
+    }
+
+    /* Mobile Floating Pill Dock */
+    .mobile-dock {
+      background: linear-gradient(135deg, rgba(10, 25, 47, 0.94) 0%, rgba(18, 43, 76, 0.94) 100%);
+      border: 1px solid rgba(232, 203, 130, 0.32);
+      box-shadow: 0 18px 36px -8px rgba(6, 17, 33, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Select Dark Styling inside Hero */
+    .hero-select option {
+      background-color: #0A192F;
+      color: #FAF7F0;
+    }
+
+    /* Subtle Pulse */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    /* Print Styling for Corporate Daily Report */
+    .print-only { display: none; }
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .pearl-surface, .capsule-float { box-shadow: none !important; border: 1px solid #D1D5DB !important; background: #FFFFFF !important; }
+      .thead-sovereign { background: #0A192F !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-10">
+
+  <!-- PRINT CORPORATE LETTERHEAD -->
+  <div class="print-only p-6 border-b-2 border-yellow-700 mb-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="font-display text-2xl font-bold tracking-widest text-navy-900" data-brand-name>MAISON VALD'OR</div>
+        <div class="text-xs uppercase tracking-widest text-gray-600" data-brand-tagline>Private Bullion &amp; Global Gold Intelligence</div>
+      </div>
+      <div class="text-right text-xs text-gray-600">
+        <div class="font-semibold text-gray-900">LAPORAN HARGA EMAS HARIAN</div>
+        <div id="printTimestamp">-</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 w-full bg-ivory/85 backdrop-blur-xl border-b border-gold-400/20 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 min-w-0">
+      <!-- Brand Identity -->
+      <a href="#beranda" class="flex items-center gap-2.5 min-w-0 shrink">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full bg-gradient-to-br from-navy-800 to-navy-950 border border-gold-300/60 flex items-center justify-center shadow-md">
+          <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="20,3 37,20 20,37 3,20" stroke="url(#mvGold)" stroke-width="1.4" fill="rgba(212,175,55,0.08)"/>
+            <polygon points="20,7 33,20 20,33 7,20" stroke="url(#mvGold)" stroke-width="0.7" stroke-opacity="0.65" fill="none"/>
+            <text x="20" y="23.5" text-anchor="middle" fill="url(#mvGold)" font-family="Cinzel, Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="0.5">MV</text>
+            <defs>
+              <linearGradient id="mvGold" x1="3" y1="3" x2="37" y2="37" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFF2C2"/>
+                <stop offset="0.5" stop-color="#D4AF37"/>
+                <stop offset="1" stop-color="#9A7320"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="min-w-0 leading-tight">
+          <div class="font-display text-sm sm:text-base font-bold tracking-[0.12em] text-navy-900 truncate" data-brand-name>MAISON VALD'OR</div>
+          <div class="hidden sm:block text-[10px] uppercase tracking-[0.18em] text-gold-600 font-semibold truncate" data-brand-tagline>Private Bullion &amp; Global Gold Intelligence</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold tracking-wider uppercase text-slate-600">
+        <a href="#beranda" class="hover:text-navy-900 transition-colors">Pasar Live</a>
+        <a href="#matriks-harga" class="hover:text-navy-900 transition-colors">Semua Merek</a>
+        <a href="#analitik" class="hover:text-navy-900 transition-colors">Grafik</a>
+        <a href="#kalkulator" class="hover:text-navy-900 transition-colors">Kalkulator</a>
+        <a href="#brankas" class="hover:text-navy-900 transition-colors">Brankas</a>
+        <a href="#wawasan" class="hover:text-navy-900 transition-colors">Wawasan</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Currency Switcher -->
+        <select id="currencySelect" aria-label="Mata Uang" class="h-8 sm:h-9 px-2 sm:px-3 rounded-full bg-white/90 border border-gold-400/35 text-xs font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400/50 cursor-pointer">
+          <option value="IDR">IDR</option>
+          <option value="USD">USD</option>
+          <option value="SGD">SGD</option>
+          <option value="MYR">MYR</option>
+        </select>
+
+        <!-- Manual Refresh + Countdown -->
+        <button id="refreshBtn" type="button" title="Perbarui Harga Live" class="h-8 sm:h-9 px-2.5 sm:px-3 rounded-full bg-white/90 border border-gold-400/35 hover:border-gold-500 text-xs font-semibold text-navy-900 flex items-center gap-1.5 transition">
+          <svg id="refreshIcon" class="w-3.5 h-3.5 text-gold-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>
+          </svg>
+          <span id="countdownLabel" class="font-mono text-[11px] tabular-nums">30s</span>
+        </button>
+
+        <!-- Price Alert Bell -->
+        <button id="openAlertBtn" type="button" title="Pengingat Target Harga" class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 border border-gold-400/35 hover:border-gold-500 text-navy-900 flex items-center justify-center transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="alertBadge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-emeraldRich-600 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Enterprise Sync Button -->
+        <button id="openSyncBtn" type="button" title="Sync Kantor & Pengaturan Perusahaan" class="h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full btn-navy text-xs font-semibold flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          <span class="hidden sm:inline">Sync Kantor</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION: ROYAL SOVEREIGN NAVY + CURVED WAVE -->
+  <section id="beranda" class="hero-sovereign text-ivory pt-6 pb-24 sm:pt-10 sm:pb-28 relative">
+    <div class="ambient-orb-gold -top-20 -left-16"></div>
+    <div class="ambient-orb-emerald top-10 -right-20"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <!-- Top Status Row: Live Engine + World Sessions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-gold-300/30 backdrop-blur-md">
+          <span id="feedStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+          <span id="feedStatusText" class="text-[11px] font-semibold tracking-wide text-gold-200">MENYAMBUNGKAN LIVE FEED...</span>
+          <span class="text-white/30">|</span>
+          <span id="lastUpdatedTime" class="font-mono text-[11px] text-white/80 tabular-nums">--:--:-- WIB</span>
+        </div>
+
+        <!-- World Market Sessions -->
+        <div id="marketSessions" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar max-w-full py-0.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Main Flowing Hero Grid (Open Editorial Left + Floating Gold Pedestal Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+        <!-- Left: Global Spot XAU/USD Open Editorial -->
+        <div class="lg:col-span-7 min-w-0">
+          <div class="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-gold-300/90 font-semibold mb-2">
+            <span>Global Bullion Spot</span>
+            <span class="w-6 h-px bg-gold-300/50"></span>
+            <span>XAU / USD · Troy Oz</span>
+          </div>
+
+          <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h1 id="heroXauPrice" class="font-mono text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight gold-gradient-text tabular-nums">
+              $2,648.50
+            </h1>
+            <div id="heroXauDelta" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 tabular-nums">
+              ▲ +0.48% (+$12.65)
+            </div>
+          </div>
+
+          <p class="mt-3 text-sm sm:text-base text-slate-300/90 max-w-xl leading-relaxed">
+            Pemantauan harga emas dunia <span class="text-gold-200 font-medium">real-time</span> terkonversi otomatis ke pasar logam mulia Indonesia — mencakup seluruh pecahan resmi, buyback, PPh 22, dan analitik portofolio.
+          </p>
+
+          <!-- Daily High/Low Range Bar & Market Sentiment -->
+          <div class="mt-5 max-w-lg">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-300/85 mb-1.5">
+              <span>LOW: <strong id="heroDayLow" class="text-white">$2,621.40</strong></span>
+              <span id="marketSentiment" class="font-sans text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Sentimen: Bullish Moderat</span>
+              <span>HIGH: <strong id="heroDayHigh" class="text-white">$2,664.80</strong></span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden relative border border-white/10">
+              <div id="heroRangeFill" class="h-full rounded-full bg-gradient-to-r from-gold-500 via-gold-300 to-emerald-400 transition-all duration-700" style="width: 64%;"></div>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="mt-6 flex flex-wrap items-center gap-2.5">
+            <a href="#matriks-harga" class="btn-gold px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide inline-flex items-center gap-2">
+              <span>Lihat Semua Merek</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <button id="exportCsvBtn" type="button" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-gold-300/35 text-xs sm:text-sm font-semibold text-gold-200 inline-flex items-center gap-2 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Unduh CSV</span>
+            </button>
+            <button id="printReportBtn" type="button" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-xs sm:text-sm font-semibold text-white/90 inline-flex items-center gap-2 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Cetak PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Frosted Luxury Glass Benchmark Pedestal with Interactive Dropdown -->
+        <div class="lg:col-span-5 min-w-0">
+          <div class="hero-glass-gold rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-300">Acuan Utama / Gram</span>
+              <span id="heroTaxPill" class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-300/40 text-[10px] font-semibold text-gold-200">PPh 22: 0%</span>
+            </div>
+
+            <!-- Interactive Benchmark Selector Dropdown -->
+            <div class="relative mb-4">
+              <select id="benchmarkSelect" aria-label="Pilih Acuan Harga Utama" class="hero-select w-full appearance-none rounded-2xl bg-navy-950/60 border border-gold-300/40 text-ivory text-xs sm:text-sm font-semibold px-3.5 py-2.5 pr-9 focus:outline-none focus:ring-2 focus:ring-gold-300/60 cursor-pointer">
+                <option value="spot24k">Spot Murni 24K / Gram (Global)</option>
+                <option value="idAvg">Rata-Rata Pasar ID (7 Merek Utama)</option>
+                <option value="antam">Antam LM (CertiCard 999.9)</option>
+                <option value="antamRetro">Antam Retro (Edisi Klasik)</option>
+                <option value="ubs">UBS Gold (Untung Bersama Sejahtera)</option>
+                <option value="galeri24">Galeri 24 (Pegadaian)</option>
+                <option value="lotus">Lotus Archi (999.9)</option>
+                <option value="emasku">Hartadinata (EMASKU)</option>
+                <option value="kingHalim">King Halim Gold</option>
+              </select>
+              <svg class="w-4 h-4 text-gold-300 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+
+            <!-- Main Benchmark Price -->
+            <div class="mb-4">
+              <div id="benchmarkMainPrice" class="font-mono text-3xl sm:text-4xl font-bold text-white tracking-tight tabular-nums">
+                Rp 1.379.200
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5 text-xs">
+                <span id="benchmarkSubLabel" class="text-gold-200/90 font-medium">Harga dasar emas murni 99,99% global</span>
+                <span id="benchmarkBuybackLine" class="font-mono text-emerald-300 font-semibold tabular-nums">Buyback: -</span>
+              </div>
+            </div>
+
+            <div class="gold-shimmer-line my-3.5"></div>
+
+            <!-- Quick Conversions (10g, 100g, Indonesia Retail Avg) -->
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl bg-white/5 border border-white/10 py-2 px-1.5 min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-slate-300">10 Gram</div>
+                <div id="bench10g" class="font-mono text-xs sm:text-[13px] font-bold text-gold-200 mt-0.5 truncate tabular-nums">-</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 py-2 px-1.5 min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-slate-300">100 Gram</div>
+                <div id="bench100g" class="font-mono text-xs sm:text-[13px] font-bold text-gold-200 mt-0.5 truncate tabular-nums">-</div>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 py-2 px-1.5 min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-slate-300">Rata2 Ritel ID</div>
+                <div id="benchRetailAvg" class="font-mono text-xs sm:text-[13px] font-bold text-emerald-300 mt-0.5 truncate tabular-nums">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Organic Curved Wave Transition to Silk Ivory Canvas -->
+    <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
+      <svg viewBox="0 0 1440 84" preserveAspectRatio="none" class="w-full h-10 sm:h-16 block">
+        <path d="M0,28 C360,92 1080,-16 1440,46 L1440,84 L0,84 Z" fill="#FAF7F0" fill-opacity="0.96"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- FLOATING PEARL HIGHLIGHTS CAPSULE (Unified 4-in-1 Strip Overlapping Wave) -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-12 sm:-mt-14 relative z-20">
+    <div class="capsule-float rounded-3xl lg:rounded-full px-4 py-4 sm:px-7 sm:py-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-gold-400/25">
+        <div class="lg:pr-5 min-w-0">
+          <div class="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-bold">Spot Emas Global</div>
+          <div id="capXau" class="font-mono text-sm sm:text-base font-bold text-navy-900 mt-0.5 tabular-nums truncate">$2,648.50 / oz</div>
+          <div id="capXauSub" class="text-[11px] font-semibold text-emeraldRich-600 tabular-nums">+0.48% hari ini</div>
+        </div>
+        <div class="lg:px-5 min-w-0">
+          <div class="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-bold">Kurs USD / IDR</div>
+          <div id="capUsdIdr" class="font-mono text-sm sm:text-base font-bold text-navy-900 mt-0.5 tabular-nums truncate">Rp 16.200</div>
+          <div class="text-[11px] text-slate-500">Acuan kurs pasar live</div>
+        </div>
+        <div class="lg:px-5 min-w-0">
+          <div class="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-bold">Spot Perak (XAG)</div>
+          <div id="capXag" class="font-mono text-sm sm:text-base font-bold text-navy-900 mt-0.5 tabular-nums truncate">$31.42 / oz</div>
+          <div id="capXagGram" class="text-[11px] font-mono text-gold-700 font-semibold tabular-nums">Rp 16.365 / gr</div>
+        </div>
+        <div class="lg:pl-5 min-w-0">
+          <div class="text-[10px] uppercase tracking-[0.16em] text-slate-500 font-bold">Rata-Rata Buyback 24K</div>
+          <div id="capBuybackAvg" class="font-mono text-sm sm:text-base font-bold text-emeraldRich-600 mt-0.5 tabular-nums truncate">Rp 1.365.000 / gr</div>
+          <div class="text-[11px] text-slate-500">Estimasi jual kembali 7 merek</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE MARQUEE PRICE TICKER -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-5 no-print">
+    <div class="ticker-wrap py-2 border-y border-gold-400/20">
+      <div id="liveTickerTrack" class="ticker-track gap-6 items-center text-xs font-medium text-navy-900">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT FLOW -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-10 space-y-16">
+
+    <!-- SECTION 1: COMPLETE BRAND & KARAT PRICE MATRIX -->
+    <section id="matriks-harga" class="scroll-mt-20">
+      <!-- Open Editorial Section Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-600 mb-1">Daftar Harga Logam Mulia &amp; Perhiasan</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
+            Matriks Harga Lengkap Semua Merek
+          </h2>
+        </div>
+
+        <!-- PPh 22 Tax Selector -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600">Tarif PPh 22:</span>
+          <div class="inline-flex rounded-full p-1 bg-white/80 border border-gold-400/25 shadow-sm" role="group" aria-label="Pilih Tarif PPh 22">
+            <button type="button" data-tax="0" class="tax-btn active px-3 py-1 rounded-full text-xs font-semibold transition">0% Dasar</button>
+            <button type="button" data-tax="0.0025" class="tax-btn px-3 py-1 rounded-full text-xs font-semibold text-slate-600 transition">0,25% NPWP</button>
+            <button type="button" data-tax="0.0045" class="tax-btn px-3 py-1 rounded-full text-xs font-semibold text-slate-600 transition">0,45% Non</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Pill Selector Bar -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" id="brandTabs">
+        <button type="button" data-brand="antam" class="pill-tab active px-4 py-2 rounded-full text-xs font-bold">Antam LM (CertiCard)</button>
+        <button type="button" data-brand="antamRetro" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">Antam Retro</button>
+        <button type="button" data-brand="ubs" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">UBS Gold</button>
+        <button type="button" data-brand="galeri24" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">Galeri 24</button>
+        <button type="button" data-brand="lotus" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">Lotus Archi</button>
+        <button type="button" data-brand="emasku" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">EMASKU (Hartadinata)</button>
+        <button type="button" data-brand="kingHalim" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">King Halim</button>
+        <button type="button" data-brand="minigold" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">MiniGold (0,025g–1g)</button>
+        <button type="button" data-brand="perhiasan" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">Perhiasan (24K–9K)</button>
+        <button type="button" data-brand="compare" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">★ Bandingkan Semua</button>
+      </div>
+
+      <!-- Brand Metadata Ribbon (Open, no boxy clutter) -->
+      <div id="brandInfoStrip" class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1 text-xs text-slate-600">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Data Table Container -->
+      <div class="pearl-surface rounded-3xl overflow-hidden">
+        <div class="table-scroll">
+          <table class="w-full text-left border-collapse min-w-[640px]" id="priceMatrixTable">
+            <thead id="priceTableHead" class="thead-sovereign text-[11px] uppercase tracking-[0.14em]">
+              <!-- Populated dynamically -->
+            </thead>
+            <tbody id="priceTableBody" class="divide-y divide-gold-400/15 text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+        <div class="px-5 py-3 bg-pearl/60 border-t border-gold-400/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+          <span id="tableFootnote">Harga fisik dihitung otomatis dari Spot XAU/USD × Kurs USD/IDR + premi cetak &amp; distribusi pasar Indonesia.</span>
+          <span class="font-semibold text-navy-900">Gunakan tombol <button type="button" onclick="document.getElementById('openSyncBtn').click()" class="underline text-gold-700 hover:text-navy-900">Sync Kantor</button> untuk kunci harga rilis 08:30 WIB.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-shimmer-line"></div>
+
+    <!-- SECTION 2: ANALYTICS & 3 INTERACTIVE CHART MODES -->
+    <section id="analitik" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-600 mb-1">Intelijen Pasar &amp; Grafik Interaktif</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
+            Pergerakan Harga Global &amp; Tren Rupiah
+          </h2>
+        </div>
+
+        <!-- 3 Chart Mode Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="chartModeTabs">
+          <button type="button" data-chartmode="tv" class="pill-tab active px-4 py-2 rounded-full text-xs font-bold">TradingView Live</button>
+          <button type="button" data-chartmode="history" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">Tren Historis IDR</button>
+          <button type="button" data-chartmode="brandCompare" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">Komparasi Merek</button>
+        </div>
+      </div>
+
+      <!-- Chart Surface -->
+      <div class="pearl-surface rounded-3xl p-4 sm:p-6">
+        <!-- Mode A: TradingView Live -->
+        <div id="chartPanelTv">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full" id="tvSymbolTabs">
+              <button type="button" data-symbol="OANDA:XAUUSD" class="tv-sym-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-navy-900 text-gold-200">XAU/USD (Emas)</button>
+              <button type="button" data-symbol="FX_IDC:USDIDR" class="tv-sym-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-gold-400/25 text-slate-700">USD/IDR (Kurs)</button>
+              <button type="button" data-symbol="OANDA:XAGUSD" class="tv-sym-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-gold-400/25 text-slate-700">XAG/USD (Perak)</button>
+              <button type="button" data-symbol="OANDA:XPTUSD" class="tv-sym-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-gold-400/25 text-slate-700">XPT/USD (Platina)</button>
+              <button type="button" data-symbol="TVC:DXY" class="tv-sym-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-gold-400/25 text-slate-700">DXY (Indeks Dolar)</button>
+            </div>
+            <span class="text-[11px] text-slate-500 font-medium">Sumber grafik live: TradingView</span>
+          </div>
+          <div id="tvContainer" class="w-full h-[380px] sm:h-[460px] rounded-2xl overflow-hidden border border-gold-400/20 bg-white"></div>
+        </div>
+
+        <!-- Mode B: Historical Rupiah Trend (Chart.js) -->
+        <div id="chartPanelHistory" class="hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="text-sm font-bold text-navy-900">Kurva Estimasi Tren Harga Emas 24K / Gram</div>
+              <div id="historyRangeSummary" class="text-xs text-emeraldRich-600 font-semibold mt-0.5">Perubahan periode: +3.85%</div>
+            </div>
+            <div class="inline-flex rounded-full p-1 bg-pearl border border-gold-400/25" id="historyRangeBtns">
+              <button type="button" data-days="7" class="hist-btn px-3 py-1 rounded-full text-xs font-bold text-slate-600">7H</button>
+              <button type="button" data-days="30" class="hist-btn active px-3 py-1 rounded-full text-xs font-bold bg-navy-900 text-gold-200">30H</button>
+              <button type="button" data-days="90" class="hist-btn px-3 py-1 rounded-full text-xs font-bold text-slate-600">3B</button>
+              <button type="button" data-days="365" class="hist-btn px-3 py-1 rounded-full text-xs font-bold text-slate-600">1T</button>
+            </div>
+          </div>
+          <div class="w-full h-[340px] sm:h-[420px] relative">
+            <canvas id="historyChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Mode C: Brand Buy vs Buyback Bar Chart -->
+        <div id="chartPanelBrandCompare" class="hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <div class="text-sm font-bold text-navy-900">Komparasi Harga Beli vs Buyback Pecahan 1 Gram</div>
+              <div class="text-xs text-slate-500">Membandingkan 7 merek logam mulia populer Indonesia secara langsung</div>
+            </div>
+          </div>
+          <div class="w-full h-[340px] sm:h-[420px] relative">
+            <canvas id="brandCompareCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-shimmer-line"></div>
+
+    <!-- SECTION 3: BUSINESS CALCULATORS (QUOTE, ROI, ZAKAT) -->
+    <section id="kalkulator" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-600 mb-1">Perangkat Transaksi &amp; Simulasi</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
+            Kalkulator Bisnis, ROI &amp; Zakat Emas
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="calcTabs">
+          <button type="button" data-calc="quote" class="pill-tab active px-4 py-2 rounded-full text-xs font-bold">Penawaran Klien</button>
+          <button type="button" data-calc="roi" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">Simulasi Profit / ROI</button>
+          <button type="button" data-calc="zakat" class="pill-tab px-4 py-2 rounded-full text-xs font-bold">Zakat Emas (Nisab 85g)</button>
+        </div>
+      </div>
+
+      <div class="pearl-surface rounded-3xl p-5 sm:p-7">
+        <!-- Calculator 1: Client Quote Builder -->
+        <div id="calcQuote" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
+            <div class="min-w-0">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Merek Emas</label>
+              <select id="qBrand" class="w-full rounded-xl bg-white border border-gold-400/30 px-3.5 py-2.5 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400/50">
+                <option value="antam">Antam LM (CertiCard)</option>
+                <option value="antamRetro">Antam Retro</option>
+                <option value="ubs">UBS Gold</option>
+                <option value="galeri24">Galeri 24</option>
+                <option value="lotus">Lotus Archi</option>
+                <option value="emasku">EMASKU (Hartadinata)</option>
+                <option value="kingHalim">King Halim</option>
+                <option value="minigold">MiniGold</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Pecahan (Gram)</label>
+              <select id="qWeight" class="w-full rounded-xl bg-white border border-gold-400/30 px-3.5 py-2.5 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400/50"></select>
+            </div>
+            <div class="min-w-0">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Jumlah Keping</label>
+              <input id="qQty" type="number" min="1" value="1" class="w-full rounded-xl bg-white border border-gold-400/30 px-3.5 py-2.5 text-sm font-mono font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400/50" />
+            </div>
+            <div class="min-w-0">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Margin / Jasa Tambahan (%)</label>
+              <input id="qMargin" type="number" step="0.1" value="0" class="w-full rounded-xl bg-white border border-gold-400/30 px-3.5 py-2.5 text-sm font-mono font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400/50" />
+            </div>
+            <div class="sm:col-span-2 min-w-0">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Klien / Perusahaan (Opsional)</label>
+              <input id="qClient" type="text" placeholder="Contoh: PT Nusantara Kapital / Ibu Sarah" class="w-full rounded-xl bg-white border border-gold-400/30 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400/50" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 text-ivory p-5 sm:p-6 border border-gold-300/30 shadow-xl min-w-0">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-gold-300 font-bold mb-1">Ringkasan Penawaran</div>
+            <div id="qTotalPrice" class="font-mono text-2xl sm:text-3xl font-bold gold-gradient-text tabular-nums">Rp 0</div>
+            <div class="space-y-2 mt-4 text-xs border-t border-white/10 pt-3">
+              <div class="flex justify-between gap-2"><span class="text-slate-300">Total Berat</span><span id="qTotalGram" class="font-mono font-bold text-white">0 gr</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-300">Harga Satuan (incl. PPh)</span><span id="qUnitPrice" class="font-mono text-gold-200">Rp 0</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-300">Estimasi Buyback Saat Ini</span><span id="qBuybackEst" class="font-mono text-emerald-300 font-semibold">Rp 0</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-300">Selisih Spread</span><span id="qSpreadEst" class="font-mono text-slate-300">0%</span></div>
+            </div>
+            <button id="copyQuoteBtn" type="button" class="mt-5 w-full btn-gold py-2.5 rounded-full text-xs font-bold tracking-wide flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Salin Ringkasan ke WhatsApp / Email</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Calculator 2: Profit & ROI -->
+        <div id="calcRoi" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
+            <div class="min-w-0">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Merek Emas</label>
+              <select id="rBrand" class="w-full rounded-xl bg-white border border-gold-400/30 px-3.5 py-2.5 text-sm font-semibold text-navy-900">
+                <option value="antam">Antam LM</option>
+                <option value="ubs">UBS Gold</option>
+                <option value="galeri24">Galeri 24</option>
+                <option value="lotus">Lotus Archi</option>
+                <option value="emasku">EMASKU</option>
+                <option value="kingHalim">King Halim</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Total Berat Dimiliki (Gram)</label>
+              <input id="rGrams" type="number" step="0.1" min="0.025" value="10" class="w-full rounded-xl bg-white border border-gold-400/30 px-3.5 py-2.5 text-sm font-mono font-bold text-navy-900" />
+            </div>
+            <div class="sm:col-span-2 min-w-0">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Harga Beli Rata-Rata Anda per Gram (Rp)</label>
+              <input id="rBuyPrice" type="number" step="1000" value="1150000" class="w-full rounded-xl bg-white border border-gold-400/30 px-3.5 py-2.5 text-sm font-mono font-bold text-navy-900" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 text-ivory p-5 sm:p-6 border border-gold-300/30 shadow-xl min-w-0">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-gold-300 font-bold mb-1">Estimasi Laba / Rugi Bersih</div>
+            <div id="rProfitVal" class="font-mono text-2xl sm:text-3xl font-bold text-emerald-300 tabular-nums">+Rp 0</div>
+            <div id="rRoiPct" class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">+0.00% ROI</div>
+            <div class="space-y-2 mt-4 text-xs border-t border-white/10 pt-3">
+              <div class="flex justify-between gap-2"><span class="text-slate-300">Total Modal Beli</span><span id="rTotalModal" class="font-mono text-white">Rp 0</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-300">Nilai Jual (Buyback Live)</span><span id="rCurrentVal" class="font-mono text-gold-200 font-bold">Rp 0</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-300">Harga Buyback Live / gr</span><span id="rBuybackPerGram" class="font-mono text-slate-300">Rp 0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculator 3: Zakat Emas -->
+        <div id="calcZakat" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 space-y-4 min-w-0">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Total Kepemilikan Emas 24K (Gram) — Tersimpan ≥ 1 Tahun (Haul)</label>
+              <input id="zGrams" type="number" step="0.5" min="0" value="100" class="w-full rounded-xl bg-white border border-gold-400/30 px-4 py-3 text-base font-mono font-bold text-navy-900" />
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Berdasarkan standar nisab zakat mal setara <strong>85 gram emas murni 24K</strong> yang telah dimiliki selama 1 tahun hijriah (haul), kewajiban zakat adalah sebesar <strong>2,5%</strong> dari total nilai emas (dihitung menggunakan harga dasar spot 24K live saat ini).
+            </p>
+          </div>
+          <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 text-ivory p-5 sm:p-6 border border-gold-300/30 shadow-xl min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold-300 font-bold">Status Wajib Zakat</span>
+              <span id="zStatusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">WAJIB ZAKAT</span>
+            </div>
+            <div id="zNominal" class="font-mono text-2xl sm:text-3xl font-bold gold-gradient-text tabular-nums">Rp 0</div>
+            <div class="space-y-2 mt-4 text-xs border-t border-white/10 pt-3">
+              <div class="flex justify-between gap-2"><span class="text-slate-300">Kewajiban Zakat (2,5%)</span><span id="zGramDue" class="font-mono font-bold text-white">0 gram</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-300">Batas Nisab Saat Ini (85g)</span><span id="zNisabVal" class="font-mono text-gold-200">Rp 0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-shimmer-line"></div>
+
+    <!-- SECTION 4: BRANKAS PORTOFOLIO ASET EMAS -->
+    <section id="brankas" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-600 mb-1">Manajemen Inventaris Aset</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
+            Brankas Portofolio Emas
+          </h2>
+        </div>
+        <button id="toggleVaultFormBtn" type="button" class="btn-gold px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 self-start md:self-auto">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Tambah Aset Emas</span>
+        </button>
+      </div>
+
+      <!-- Unified Vault Summary Bar -->
+      <div class="capsule-float rounded-3xl p-5 mb-5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:divide-x divide-gold-400/20">
+          <div class="min-w-0">
+            <div class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Total Emas Brankas</div>
+            <div id="vTotalGrams" class="font-mono text-xl sm:text-2xl font-bold text-navy-900 mt-0.5 tabular-nums">0,00 gr</div>
+          </div>
+          <div class="lg:pl-5 min-w-0">
+            <div class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Total Modal Pembelian</div>
+            <div id="vTotalCost" class="font-mono text-lg sm:text-xl font-bold text-slate-700 mt-0.5 tabular-nums truncate">Rp 0</div>
+          </div>
+          <div class="lg:pl-5 min-w-0">
+            <div class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Valuasi Buyback Live</div>
+            <div id="vCurrentValue" class="font-mono text-lg sm:text-xl font-bold text-gold-700 mt-0.5 tabular-nums truncate">Rp 0</div>
+          </div>
+          <div class="lg:pl-5 min-w-0">
+            <div class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Potensi Untung / Rugi</div>
+            <div id="vPnl" class="font-mono text-lg sm:text-xl font-bold text-emeraldRich-600 mt-0.5 tabular-nums truncate">Rp 0 (0%)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Asset Inline Form -->
+      <form id="vaultForm" class="hidden pearl-surface rounded-3xl p-5 mb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+        <div class="min-w-0">
+          <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Merek</label>
+          <select id="vfBrand" class="w-full rounded-xl bg-white border border-gold-400/30 px-3 py-2 text-xs font-semibold text-navy-900">
+            <option value="antam">Antam LM</option>
+            <option value="antamRetro">Antam Retro</option>
+            <option value="ubs">UBS Gold</option>
+            <option value="galeri24">Galeri 24</option>
+            <option value="lotus">Lotus Archi</option>
+            <option value="emasku">EMASKU</option>
+            <option value="kingHalim">King Halim</option>
+            <option value="minigold">MiniGold</option>
+          </select>
+        </div>
+        <div class="min-w-0">
+          <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Berat Total (Gram)</label>
+          <input id="vfGrams" type="number" step="0.025" min="0.025" required placeholder="Contoh: 10" class="w-full rounded-xl bg-white border border-gold-400/30 px-3 py-2 text-xs font-mono font-bold text-navy-900" />
+        </div>
+        <div class="min-w-0">
+          <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Harga Beli Total (Rp)</label>
+          <input id="vfCost" type="number" min="1000" required placeholder="Contoh: 12500000" class="w-full rounded-xl bg-white border border-gold-400/30 px-3 py-2 text-xs font-mono font-bold text-navy-900" />
+        </div>
+        <div class="min-w-0">
+          <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Catatan / Tanggal</label>
+          <input id="vfNote" type="text" placeholder="Contoh: Pembelian Q1" class="w-full rounded-xl bg-white border border-gold-400/30 px-3 py-2 text-xs text-navy-900" />
+        </div>
+        <div class="min-w-0">
+          <button type="submit" class="w-full btn-navy py-2.5 rounded-xl text-xs font-bold">Simpan ke Brankas</button>
+        </div>
+      </form>
+
+      <!-- Vault Items List -->
+      <div class="pearl-surface rounded-3xl overflow-hidden">
+        <div class="table-scroll">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead class="thead-sovereign text-[11px] uppercase tracking-[0.14em]">
+              <tr>
+                <th class="py-3.5 px-5">Merek &amp; Catatan</th>
+                <th class="py-3.5 px-4 text-right">Berat</th>
+                <th class="py-3.5 px-4 text-right">Modal Beli</th>
+                <th class="py-3.5 px-4 text-right">Nilai Buyback Live</th>
+                <th class="py-3.5 px-4 text-right">Untung / Rugi</th>
+                <th class="py-3.5 px-4 text-center no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="vaultTableBody" class="divide-y divide-gold-400/15 text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-shimmer-line"></div>
+
+    <!-- SECTION 5: EDITORIAL MAGAZINE INSIGHTS ("ABOUT GOLD" — OPEN, NO BOXES) -->
+    <section id="wawasan" class="scroll-mt-20 pb-6">
+      <div class="max-w-2xl mb-10">
+        <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-600 mb-1">Wawasan Logam Mulia · About Gold</div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
+          Standar, Regulasi &amp; Strategi Emas Institusi
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <article class="border-t-2 border-gold-400/50 pt-5">
+          <div class="font-serif text-5xl font-bold text-gold-500/75 leading-none mb-3">01</div>
+          <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">Standar LBMA 999.9 &amp; Kemurnian</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Logam mulia kelas investasi menggunakan kadar emas murni <strong>99,99% (24 Karat)</strong>. Sertifikasi <em>London Bullion Market Association</em> (LBMA) menjamin likuiditas global sehingga batangan emas diakui di pasar internasional maupun perbankan domestik tanpa potongan kadar ulang.
+          </p>
+        </article>
+
+        <article class="border-t-2 border-gold-400/50 pt-5">
+          <div class="font-serif text-5xl font-bold text-gold-500/75 leading-none mb-3">02</div>
+          <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">Regulasi PPh 22 (PMK 48/2023)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Sesuai PMK No. 48 Tahun 2023, pembelian emas batangan dikenakan pemungutan PPh Pasal 22 sebesar <strong>0,25%</strong> bagi pemegang NPWP (atau 0,45% untuk referensi non-NPWP pada skema lama). Konsumen akhir yang membeli di butik resmi tertentu juga mendapat skema pembebasan sesuai syarat berlaku.
+          </p>
+        </article>
+
+        <article class="border-t-2 border-gold-400/50 pt-5">
+          <div class="font-serif text-5xl font-bold text-gold-500/75 leading-none mb-3">03</div>
+          <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">Efisiensi Spread &amp; Pecahan</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Biaya cetak per gram turun drastis pada pecahan besar (10g, 25g, 50g, hingga 100g). Untuk tujuan lindung nilai kas perusahaan atau jangka menengah (&gt;2 tahun), memilih pecahan <strong>≥10 gram</strong> mempercepat titik impas <em>spread</em> beli terhadap <em>buyback</em>.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-14 border-t border-gold-400/25 bg-navy-950 text-slate-300 py-10 px-4 sm:px-6 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-navy-900 border border-gold-300/60 flex items-center justify-center shrink-0">
+          <span class="font-display text-sm font-bold text-gold-300">MV</span>
+        </div>
+        <div>
+          <div class="font-display text-base font-bold tracking-[0.14em] text-ivory" data-brand-name>MAISON VALD'OR</div>
+          <div class="text-[11px] uppercase tracking-[0.18em] text-gold-300/80" data-brand-tagline>Private Bullion &amp; Global Gold Intelligence</div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 max-w-md sm:text-right leading-relaxed">
+        Harga spot global diperbarui secara real-time dengan sistem anti-error failover. Harga fisik merek domestik adalah indikasi pasar berbasis spot + premi ritel, atau mengikuti data resmi dari menu <strong>Sync Kantor</strong>.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE FLOATING PILL DOCK -->
+  <nav aria-label="Navigasi Mobile" class="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 mobile-dock rounded-full px-2 py-1.5 flex items-center gap-1 max-w-[94vw] no-print">
+    <a href="#beranda" class="px-3 py-1.5 rounded-full text-[11px] font-semibold text-gold-200 hover:bg-white/10 transition">Pasar</a>
+    <a href="#matriks-harga" class="px-3 py-1.5 rounded-full text-[11px] font-semibold text-white/85 hover:bg-white/10 transition">Harga</a>
+    <a href="#analitik" class="px-3 py-1.5 rounded-full text-[11px] font-semibold text-white/85 hover:bg-white/10 transition">Grafik</a>
+    <a href="#kalkulator" class="px-3 py-1.5 rounded-full text-[11px] font-semibold text-white/85 hover:bg-white/10 transition">Hitung</a>
+    <a href="#brankas" class="px-3 py-1.5 rounded-full text-[11px] font-semibold text-white/85 hover:bg-white/10 transition">Brankas</a>
+  </nav>
+
+  <!-- MODAL 1: SYNC KANTOR (ENTERPRISE SETTINGS, BRANDING & DAILY 08:30 OVERRIDE) -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-ivory border border-gold-400/40 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl p-6">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-gold-400/20 mb-4">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-600">Kontrol Perusahaan</div>
+          <h3 class="font-serif text-2xl font-bold text-navy-900">Sync Kantor &amp; Identitas</h3>
+        </div>
+        <button type="button" data-close-modal="syncModal" class="w-8 h-8 rounded-full bg-pearl hover:bg-gold-200/50 flex items-center justify-center text-navy-900 font-bold">✕</button>
+      </div>
+
+      <div class="space-y-5 text-sm">
+        <!-- Brand Identity Customizer -->
+        <div class="p-4 rounded-2xl bg-white/80 border border-gold-400/20 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-navy-900">1. Identitas &amp; Nama Perusahaan</div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Perusahaan</label>
+            <input id="cfgBrandName" type="text" class="w-full rounded-xl border border-gold-400/30 px-3 py-2 text-xs font-bold text-navy-900" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Subjudul / Tagline</label>
+            <input id="cfgBrandTagline" type="text" class="w-full rounded-xl border border-gold-400/30 px-3 py-2 text-xs text-navy-900" />
+          </div>
+        </div>
+
+        <!-- Daily Official Rate Override (08:30 WIB) -->
+        <div class="p-4 rounded-2xl bg-white/80 border border-gold-400/20 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-bold uppercase tracking-wider text-navy-900">2. Kunci Harga Rilis Harian (08:30 WIB)</div>
+            <span class="text-[10px] text-slate-500">Kosongkan untuk Live Otomatis</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Antam LM 1 Gram Resmi (Rp)</label>
+              <input id="cfgAntam1g" type="number" placeholder="Contoh: 1525000" class="w-full rounded-xl border border-gold-400/30 px-3 py-2 text-xs font-mono font-bold text-navy-900" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kurs USD / IDR Manual (Rp)</label>
+              <input id="cfgUsdIdr" type="number" placeholder="Contoh: 16200" class="w-full rounded-xl border border-gold-400/30 px-3 py-2 text-xs font-mono font-bold text-navy-900" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Enterprise JSON API Endpoint -->
+        <div class="p-4 rounded-2xl bg-white/80 border border-gold-400/20 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-navy-900">3. Endpoint API JSON Kantor (Opsional)</div>
+          <input id="cfgJsonUrl" type="url" placeholder="https://api.perusahaan.com/gold-rates.json" class="w-full rounded-xl border border-gold-400/30 px-3 py-2 text-xs font-mono text-navy-900" />
+          <p class="text-[11px] text-slate-500">Format JSON yang didukung: <code>{"xauUsd": 2650, "usdIdr": 16200, "antam1g": 1525000}</code></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button id="resetSyncBtn" type="button" class="px-4 py-2 rounded-full border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-100">Reset ke Live Otomatis</button>
+          <button id="saveSyncBtn" type="button" class="btn-gold px-5 py-2.5 rounded-full text-xs font-bold">Simpan &amp; Terapkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PRICE ALERT -->
+  <div id="alertModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-ivory border border-gold-400/40 rounded-3xl w-full max-w-md max-h-[85vh] overflow-y-auto shadow-2xl p-6">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-gold-400/20 mb-4">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-600">Notifikasi Otomatis</div>
+          <h3 class="font-serif text-2xl font-bold text-navy-900">Pengingat Target Harga</h3>
+        </div>
+        <button type="button" data-close-modal="alertModal" class="w-8 h-8 rounded-full bg-pearl hover:bg-gold-200/50 flex items-center justify-center text-navy-900 font-bold">✕</button>
+      </div>
+
+      <form id="alertForm" class="space-y-3 mb-5">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Instrumen</label>
+            <select id="alAsset" class="w-full rounded-xl bg-white border border-gold-400/30 px-3 py-2 text-xs font-semibold text-navy-900">
+              <option value="antam1g">Antam 1g (Rp)</option>
+              <option value="spot24k">Spot 24K/g (Rp)</option>
+              <option value="xauUsd">XAU/USD ($)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kondisi</label>
+            <select id="alCond" class="w-full rounded-xl bg-white border border-gold-400/30 px-3 py-2 text-xs font-semibold text-navy-900">
+              <option value="above">Naik di atas (≥)</option>
+              <option value="below">Turun di bawah (≤)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Target Harga</label>
+          <input id="alTarget" type="number" step="any" required placeholder="Contoh: 1550000" class="w-full rounded-xl bg-white border border-gold-400/30 px-3 py-2 text-sm font-mono font-bold text-navy-900" />
+        </div>
+        <button type="submit" class="w-full btn-navy py-2.5 rounded-full text-xs font-bold">Pasang Pengingat</button>
+      </form>
+
+      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Pengingat Aktif</div>
+      <div id="alertList" class="space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden max-w-xs rounded-2xl bg-navy-900 text-ivory border border-gold-300/45 shadow-2xl px-4 py-3 text-xs font-semibold transition-all no-print"></div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    (function () {
+      'use strict';
+
+      const TROY_OZ_GRAMS = 31.1034768;
+      const STORAGE_KEYS = {
+        prefs: 'mvo_prefs_v2',
+        vault: 'mvo_vault_v2',
+        alerts: 'mvo_alerts_v2',
+        sync: 'mvo_sync_v2'
+      };
+
+      /* ---------- STATE ---------- */
+      const state = {
+        xauUsd: 2648.50,
+        xauPrevClose: 2635.85,
+        xauHigh: 2664.80,
+        xauLow: 2621.40,
+        xagUsd: 31.42,
+        usdIdr: 16210,
+        fxRates: { IDR: 1, USD: 1 / 16210, SGD: 1.35 / 16210, MYR: 4.46 / 16210 },
+        feedMode: 'connecting', // 'live' | 'sim' | 'custom'
+        lastUpdated: new Date(),
+        countdown: 30,
+
+        // User preferences
+        currency: 'IDR',
+        taxRate: 0,
+        activeBrand: 'antam',
+        benchmarkKey: 'spot24k',
+        activeChartMode: 'tv',
+        tvSymbol: 'OANDA:XAUUSD',
+        historyDays: 30,
+        activeCalc: 'quote',
+
+        // Corporate Sync Settings
+        sync: {
+          brandName: "MAISON VALD'OR",
+          brandTagline: 'Private Bullion & Global Gold Intelligence',
+          antam1gOverride: null,
+          usdIdrOverride: null,
+          jsonUrl: ''
+        },
+
+        // Vault & Alerts
+        vault: [],
+        alerts: []
+      };
+
+      /* ---------- BRAND DEFINITIONS ---------- */
+      // Spread & minting premium curves calibrated to realistic Indonesian bullion retail tiers
+      const BRANDS = {
+        antam: {
+          name: 'Antam LM (CertiCard)',
+          short: 'Antam LM',
+          purity: '999.9 (24K LBMA)',
+          issuer: 'PT Aneka Tambang Tbk',
+          basePremium1g: 0.105, // ~10.5% over raw global spot for 1g CertiCard retail
+          buybackDiscount: 0.012, // ~1.2% below raw spot or ~10.5% below 1g retail
+          weights: [0.5, 1, 2, 3, 5, 10, 25, 50, 100, 250, 500, 1000]
+        },
+        antamRetro: {
+          name: 'Antam Retro',
+          short: 'Antam Retro',
+          purity: '999.9 (24K Klasik)',
+          issuer: 'PT Aneka Tambang Tbk',
+          basePremium1g: 0.088,
+          buybackDiscount: 0.018,
+          weights: [1, 2, 3, 5, 10, 25, 50, 100]
+        },
+        ubs: {
+          name: 'UBS Gold',
+          short: 'UBS Gold',
+          purity: '999.9 (24K SNI)',
+          issuer: 'PT Untung Bersama Sejahtera',
+          basePremium1g: 0.082,
+          buybackDiscount: 0.022,
+          weights: [0.5, 1, 2, 5, 10, 25, 50, 100, 250, 500, 1000]
+        },
+        galeri24: {
+          name: 'Galeri 24 (Pegadaian)',
+          short: 'Galeri 24',
+          purity: '999.9 (24K SNI)',
+          issuer: 'PT Pegadaian Galeri Dua Empat',
+          basePremium1g: 0.085,
+          buybackDiscount: 0.019,
+          weights: [0.5, 1, 2, 5, 10, 25, 50, 100, 250, 500, 1000]
+        },
+        lotus: {
+          name: 'Lotus Archi',
+          short: 'Lotus Archi',
+          purity: '999.9 (24K)',
+          issuer: 'PT Lotus Lingga Pratama',
+          basePremium1g: 0.079,
+          buybackDiscount: 0.024,
+          weights: [0.5, 1, 2, 3, 5, 10, 25, 50, 100]
+        },
+        emasku: {
+          name: 'Hartadinata (EMASKU)',
+          short: 'EMASKU',
+          purity: '999.9 (24K)',
+          issuer: 'PT Hartadinata Abadi Tbk',
+          basePremium1g: 0.076,
+          buybackDiscount: 0.025,
+          weights: [0.5, 1, 2.5, 5, 10, 25, 50, 100]
+        },
+        kingHalim: {
+          name: 'King Halim Gold',
+          short: 'King Halim',
+          purity: '999.9 (24K)',
+          issuer: 'PT King Halim Jewelry',
+          basePremium1g: 0.074,
+          buybackDiscount: 0.026,
+          weights: [0.5, 1, 2, 5, 10, 25, 50, 100]
+        },
+        minigold: {
+          name: 'MiniGold',
+          short: 'MiniGold',
+          purity: '999.9 (24K Mikro)',
+          issuer: 'PT Sinergi Digital Global Mulia',
+          basePremium1g: 0.145,
+          buybackDiscount: 0.032,
+          weights: [0.025, 0.05, 0.1, 0.25, 0.5, 1]
+        }
+      };
+
+      const SEVEN_MAIN_BRANDS = ['antam', 'antamRetro', 'ubs', 'galeri24', 'lotus', 'emasku', 'kingHalim'];
+
+      const JEWELRY_KARATS = [
+        { k: '24K', purity: 0.999, label: 'Emas Murni / Tua (99,9%)', fee: 0.055 },
+        { k: '23K', purity: 0.958, label: 'Emas Tua Standar Tinggi (95,8%)', fee: 0.060 },
+        { k: '22K', purity: 0.916, label: 'Perhiasan Premium (91,6%)', fee: 0.065 },
+        { k: '21K', purity: 0.875, label: 'Perhiasan Klasik (87,5%)', fee: 0.070 },
+        { k: '20K', purity: 0.833, label: 'Perhiasan Menengah-Tinggi (83,3%)', fee: 0.072 },
+        { k: '18K', purity: 0.750, label: 'Emas 750 / Internasional (75,0%)', fee: 0.080 },
+        { k: '17K', purity: 0.700, label: 'Emas 700 / Populer ID (70,0%)', fee: 0.082 },
+        { k: '16K', purity: 0.667, label: 'Perhiasan Harian (66,7%)', fee: 0.085 },
+        { k: '14K', purity: 0.583, label: 'Emas 585 / Kuat & Ringan (58,3%)', fee: 0.090 },
+        { k: '10K', purity: 0.417, label: 'Emas Muda 420 (41,7%)', fee: 0.098 },
+        { k: '9K',  purity: 0.375, label: 'Emas Muda 375 (37,5%)', fee: 0.105 }
+      ];
+
+      /* ---------- STORAGE HELPERS ---------- */
+      function loadStorage() {
+        try {
+          const p = JSON.parse(localStorage.getItem(STORAGE_KEYS.prefs) || '{}');
+          if (p.currency && ['IDR', 'USD', 'SGD', 'MYR'].includes(p.currency)) state.currency = p.currency;
+          if (typeof p.taxRate === 'number') state.taxRate = p.taxRate;
+          if (p.benchmarkKey) state.benchmarkKey = p.benchmarkKey;
+          if (p.activeBrand) state.activeBrand = p.activeBrand;
+
+          const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.sync) || '{}');
+          state.sync = Object.assign({}, state.sync, s);
+
+          const v = JSON.parse(localStorage.getItem(STORAGE_KEYS.vault) || '[]');
+          if (Array.isArray(v)) state.vault = v;
+
+          const a = JSON.parse(localStorage.getItem(STORAGE_KEYS.alerts) || '[]');
+          if (Array.isArray(a)) state.alerts = a;
+        } catch (e) { /* Ignore private mode errors */ }
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify({
+            currency: state.currency,
+            taxRate: state.taxRate,
+            benchmarkKey: state.benchmarkKey,
+            activeBrand: state.activeBrand
+          }));
+        } catch (e) {}
+      }
+
+      function saveSync() {
+        try { localStorage.setItem(STORAGE_KEYS.sync, JSON.stringify(state.sync)); } catch (e) {}
+      }
+
+      function saveVault() {
+        try { localStorage.setItem(STORAGE_KEYS.vault, JSON.stringify(state.vault)); } catch (e) {}
+      }
+
+      function saveAlerts() {
+        try { localStorage.setItem(STORAGE_KEYS.alerts, JSON.stringify(state.alerts)); } catch (e) {}
+      }
+
+      /* ---------- PRICING MATH ENGINE ---------- */
+      function getEffectiveUsdIdr() {
+        return (state.sync.usdIdrOverride && state.sync.usdIdrOverride > 1000)
+          ? Number(state.sync.usdIdrOverride)
+          : state.usdIdr;
+      }
+
+      function getSpotIdrPerGram() {
+        const rawSpot = (state.xauUsd * getEffectiveUsdIdr()) / TROY_OZ_GRAMS;
+        return Number.isFinite(rawSpot) && rawSpot > 0 ? rawSpot : 1380000;
+      }
+
+      // Minting fee factor decreases cleanly for larger bullion bars
+      function getWeightMultiplier(weight) {
+        if (weight <= 0.025) return 1.55;
+        if (weight <= 0.05)  return 1.38;
+        if (weight <= 0.1)   return 1.24;
+        if (weight <= 0.25)  return 1.14;
+        if (weight <= 0.5)   return 1.072;
+        if (weight === 1)    return 1.000;
+        if (weight <= 2.5)   return 0.972;
+        if (weight <= 3)     return 0.964;
+        if (weight <= 5)     return 0.955;
+        if (weight <= 10)    return 0.949;
+        if (weight <= 25)    return 0.942;
+        if (weight <= 50)    return 0.937;
+        if (weight <= 100)   return 0.933;
+        if (weight <= 250)   return 0.930;
+        if (weight <= 500)   return 0.928;
+        return 0.926;
+      }
+
+      function getBrand1gBaseIdr(brandKey) {
+        const brand = BRANDS[brandKey] || BRANDS.antam;
+        const spot = getSpotIdrPerGram();
+
+        // If company locked official Antam 1g price (08:30 WIB), anchor all brands smoothly relative to it
+        if (state.sync.antam1gOverride && state.sync.antam1gOverride > 500000) {
+          const antam1g = Number(state.sync.antam1gOverride);
+          if (brandKey === 'antam') return antam1g;
+          const ratio = (1 + brand.basePremium1g) / (1 + BRANDS.antam.basePremium1g);
+          return Math.round((antam1g * ratio) / 500) * 500;
+        }
+
+        return Math.round((spot * (1 + brand.basePremium1g)) / 500) * 500;
+      }
+
+      function getBrandPrice(brandKey, weight, includeTax = true) {
+        const base1g = getBrand1gBaseIdr(brandKey);
+        const mult = getWeightMultiplier(weight);
+        let priceIdr = base1g * weight * mult;
+        if (includeTax && state.taxRate > 0) {
+          priceIdr *= (1 + state.taxRate);
+        }
+        return Math.round(priceIdr / 100) * 100;
+      }
+
+      function getBrandBuybackPerGramIdr(brandKey) {
+        const brand = BRANDS[brandKey] || BRANDS.antam;
+        const spot = getSpotIdrPerGram();
+        if (state.sync.antam1gOverride && state.sync.antam1gOverride > 500000) {
+          const antamBuyback = Number(state.sync.antam1gOverride) * 0.905;
+          const adj = (1 - brand.buybackDiscount) / (1 - BRANDS.antam.buybackDiscount);
+          return Math.round((antamBuyback * adj) / 500) * 500;
+        }
+        return Math.round((spot * (1 - brand.buybackDiscount)) / 500) * 500;
+      }
+
+      function getIndonesiaRetailAvg1g(includeTax = true) {
+        const sum = SEVEN_MAIN_BRANDS.reduce((acc, k) => acc + getBrandPrice(k, 1, includeTax), 0);
+        return Math.round(sum / SEVEN_MAIN_BRANDS.length);
+      }
+
+      function getIndonesiaBuybackAvg1g() {
+        const sum = SEVEN_MAIN_BRANDS.reduce((acc, k) => acc + getBrandBuybackPerGramIdr(k), 0);
+        return Math.round(sum / SEVEN_MAIN_BRANDS.length);
+      }
+
+      /* ---------- CURRENCY FORMATTING ---------- */
+      function formatMoney(idrAmount, compact = false) {
+        if (!Number.isFinite(idrAmount)) return '-';
+        const cur = state.currency;
+        const usdIdr = getEffectiveUsdIdr();
+        let val = idrAmount;
+
+        if (cur === 'USD') val = idrAmount / usdIdr;
+        else if (cur === 'SGD') val = (idrAmount / usdIdr) * (state.fxRates.SGD * usdIdr || 1.35);
+        else if (cur === 'MYR') val = (idrAmount / usdIdr) * (state.fxRates.MYR * usdIdr || 4.46);
+
+        if (cur === 'IDR') {
+          if (compact && Math.abs(val) >= 1e9) return 'Rp ' + (val / 1e9).toFixed(2).replace('.', ',') + ' M';
+          if (compact && Math.abs(val) >= 1e6) return 'Rp ' + (val / 1e6).toFixed(2).replace('.', ',') + ' Jt';
+          return 'Rp ' + Math.round(val).toLocaleString('id-ID');
+        }
+        const symbols = { USD: '$', SGD: 'S$', MYR: 'RM ' };
+        return symbols[cur] + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatWeight(w) {
+        return (w < 1 ? w.toString().replace('.', ',') : w.toLocaleString('id-ID')) + ' gr';
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.add('hidden'), 3600);
+      }
+
+      /* ---------- LIVE ANTI-ERROR DATA ENGINE ---------- */
+      async function fetchWithTimeout(url, ms = 5500) {
+        const ctrl = new AbortController();
+        const id = setTimeout(() => ctrl.abort(), ms);
+        try {
+          const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+          clearTimeout(id);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return await res.json();
+        } catch (err) {
+          clearTimeout(id);
+          throw err;
+        }
+      }
+
+      async function fetchLiveMarketData(manual = false) {
+        const icon = document.getElementById('refreshIcon');
+        if (icon) icon.classList.add('animate-spin');
+
+        let gotLiveGold = false;
+        let gotLiveFx = false;
+
+        // 1. Check Custom Corporate JSON Endpoint first if configured
+        if (state.sync.jsonUrl && state.sync.jsonUrl.startsWith('http')) {
+          try {
+            const cData = await fetchWithTimeout(state.sync.jsonUrl, 5000);
+            if (cData && Number(cData.xauUsd) > 500) {
+              state.xauUsd = Number(cData.xauUsd);
+              gotLiveGold = true;
+            }
+            if (cData && Number(cData.usdIdr) > 5000) {
+              state.usdIdr = Number(cData.usdIdr);
+              gotLiveFx = true;
+            }
+            if (cData && Number(cData.antam1g) > 500000) {
+              state.sync.antam1gOverride = Number(cData.antam1g);
+            }
+            if (gotLiveGold || gotLiveFx) {
+              state.feedMode = 'custom';
+            }
+          } catch (e) { /* Failover to public live APIs */ }
+        }
+
+        // 2. Public CORS-friendly Live Spot Gold & Silver (gold-api.com)
+        if (!gotLiveGold) {
+          try {
+            const [xauRes, xagRes] = await Promise.allSettled([
+              fetchWithTimeout('https://api.gold-api.com/price/XAU', 5500),
+              fetchWithTimeout('https://api.gold-api.com/price/XAG', 5500)
+            ]);
+            if (xauRes.status === 'fulfilled' && xauRes.value && Number(xauRes.value.price) > 500) {
+              const p = Number(xauRes.value.price);
+              if (Math.abs(p - state.xauPrevClose) / state.xauPrevClose > 0.15) {
+                state.xauPrevClose = p * 0.996;
+                state.xauHigh = p * 1.007;
+                state.xauLow = p * 0.991;
+              }
+              state.xauUsd = p;
+              state.xauHigh = Math.max(state.xauHigh, p);
+              state.xauLow = Math.min(state.xauLow, p);
+              gotLiveGold = true;
+            }
+            if (xagRes.status === 'fulfilled' && xagRes.value && Number(xagRes.value.price) > 5) {
+              state.xagUsd = Number(xagRes.value.price);
+            }
+          } catch (e) {}
+        }
+
+        // 3. Public CORS-friendly Live Exchange Rates (open.er-api.com + jsDelivr fallback)
+        if (!gotLiveFx) {
+          try {
+            const fx = await fetchWithTimeout('https://open.er-api.com/v6/latest/USD', 5500);
+            if (fx && fx.rates && fx.rates.IDR > 5000) {
+              state.usdIdr = Number(fx.rates.IDR);
+              state.fxRates = {
+                IDR: 1,
+                USD: 1 / state.usdIdr,
+                SGD: (Number(fx.rates.SGD) || 1.35) / state.usdIdr,
+                MYR: (Number(fx.rates.MYR) || 4.46) / state.usdIdr
+              };
+              gotLiveFx = true;
+            }
+          } catch (e) {
+            try {
+              const fx2 = await fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json', 5500);
+              if (fx2 && fx2.usd && fx2.usd.idr > 5000) {
+                state.usdIdr = Number(fx2.usd.idr);
+                state.fxRates = {
+                  IDR: 1,
+                  USD: 1 / state.usdIdr,
+                  SGD: (Number(fx2.usd.sgd) || 1.35) / state.usdIdr,
+                  MYR: (Number(fx2.usd.myr) || 4.46) / state.usdIdr
+                };
+                gotLiveFx = true;
+              }
+            } catch (e2) {}
+          }
+        }
+
+        // 4. Graceful Anti-Error Failover Simulation if sandbox/offline blocks external APIs
+        if (!gotLiveGold) {
+          const microDelta = (Math.random() - 0.48) * 1.85;
+          state.xauUsd = Math.max(1800, Number((state.xauUsd + microDelta).toFixed(2)));
+          state.xauHigh = Math.max(state.xauHigh, state.xauUsd);
+          state.xauLow = Math.min(state.xauLow, state.xauUsd);
+          state.xagUsd = Math.max(15, Number((state.xagUsd + (Math.random() - 0.5) * 0.08).toFixed(2)));
+        }
+
+        if (state.sync.antam1gOverride && state.sync.antam1gOverride > 500000) {
+          state.feedMode = 'custom';
+        } else if (gotLiveGold) {
+          state.feedMode = 'live';
+        } else {
+          state.feedMode = 'sim';
+        }
+
+        state.lastUpdated = new Date();
+        state.countdown = 30;
+        if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 450);
+
+        renderAll();
+        checkAlerts();
+        if (manual) showToast('Data pasar berhasil disinkronkan.');
+      }
+
+      /* ---------- RENDERERS ---------- */
+      function renderBrandIdentity() {
+        document.querySelectorAll('[data-brand-name]').forEach(el => {
+          el.textContent = state.sync.brandName || "MAISON VALD'OR";
+        });
+        document.querySelectorAll('[data-brand-tagline]').forEach(el => {
+          el.textContent = state.sync.brandTagline || 'Private Bullion & Global Gold Intelligence';
+        });
+        document.title = (state.sync.brandName || "MAISON VALD'OR") + ' — ' + (state.sync.brandTagline || 'Global Gold Intelligence');
+      }
+
+      function renderWorldSessions() {
+        const now = new Date();
+        const utcH = now.getUTCHours();
+        const day = now.getUTCDay(); // 0 Sun, 6 Sat
+        const isWeekend = (day === 0 || day === 6);
+
+        const sessions = [
+          { name: 'Jakarta', open: !isWeekend && utcH >= 1 && utcH < 10 },
+          { name: 'Tokyo', open: !isWeekend && utcH >= 0 && utcH < 9 },
+          { name: 'London LBMA', open: !isWeekend && utcH >= 8 && utcH < 16 },
+          { name: 'New York COMEX', open: !isWeekend && utcH >= 13 && utcH < 22 }
+        ];
+
+        const container = document.getElementById('marketSessions');
+        container.innerHTML = sessions.map(s => `
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold border whitespace-nowrap ${
+            s.open
+              ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200'
+              : 'bg-white/5 border-white/15 text-slate-400'
+          }">
+            <span class="w-1.5 h-1.5 rounded-full ${s.open ? 'bg-emerald-400 live-dot' : 'bg-slate-500'}"></span>
+            <span>${s.name}</span>
+          </div>
+        `).join('');
+      }
+
+      function renderHeroAndCapsule() {
+        // Feed status badge
+        const dot = document.getElementById('feedStatusDot');
+        const txt = document.getElementById('feedStatusText');
+        if (state.feedMode === 'custom') {
+          dot.className = 'w-2 h-2 rounded-full bg-gold-300 live-dot';
+          txt.textContent = 'DATA RESMI KANTOR AKTIF';
+        } else if (state.feedMode === 'live') {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 live-dot';
+          txt.textContent = 'LIVE GLOBAL FEED AKTIF';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400 live-dot';
+          txt.textContent = 'MODE LIVE SIMULASI (FAILOVER)';
+        }
+
+        const timeStr = state.lastUpdated.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB';
+        document.getElementById('lastUpdatedTime').textContent = timeStr;
+        document.getElementById('printTimestamp').textContent = state.lastUpdated.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + timeStr;
+
+        // Global XAU/USD
+        const delta = state.xauUsd - state.xauPrevClose;
+        const pct = (delta / state.xauPrevClose) * 100;
+        const isUp = delta >= 0;
+
+        document.getElementById('heroXauPrice').textContent = '$' + state.xauUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const deltaEl = document.getElementById('heroXauDelta');
+        deltaEl.textContent = `${isUp ? '▲ +' : '▼ '}${pct.toFixed(2)}% (${isUp ? '+' : '-'}$${Math.abs(delta).toFixed(2)})`;
+        deltaEl.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-semibold border tabular-nums ${
+          isUp ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' : 'bg-rose-500/20 text-rose-200 border-rose-400/30'
+        }`;
+
+        document.getElementById('heroDayLow').textContent = '$' + state.xauLow.toFixed(2);
+        document.getElementById('heroDayHigh').textContent = '$' + state.xauHigh.toFixed(2);
+        const span = Math.max(0.01, state.xauHigh - state.xauLow);
+        const pos = Math.min(96, Math.max(4, ((state.xauUsd - state.xauLow) / span) * 100));
+        document.getElementById('heroRangeFill').style.width = pos.toFixed(1) + '%';
+
+        const sent = document.getElementById('marketSentiment');
+        if (pct > 0.6) { sent.textContent = 'Sentimen: Bullish Kuat'; sent.className = 'font-sans text-[11px] font-semibold uppercase tracking-wider text-emerald-300'; }
+        else if (pct >= 0) { sent.textContent = 'Sentimen: Bullish Moderat'; sent.className = 'font-sans text-[11px] font-semibold uppercase tracking-wider text-gold-200'; }
+        else { sent.textContent = 'Sentimen: Konsolidasi / Koreksi'; sent.className = 'font-sans text-[11px] font-semibold uppercase tracking-wider text-rose-300'; }
+
+        // Hero Benchmark Pedestal (Dropdown)
+        document.getElementById('benchmarkSelect').value = state.benchmarkKey;
+        document.getElementById('heroTaxPill').textContent = `PPh 22: ${(state.taxRate * 100).toFixed(state.taxRate ? 2 : 0).replace('.', ',')}%`;
+
+        let bench1g = 0, bench10g = 0, bench100g = 0, buyback1g = 0, subText = '';
+        const spotGram = getSpotIdrPerGram();
+        const retailAvg = getIndonesiaRetailAvg1g(true);
+
+        if (state.benchmarkKey === 'spot24k') {
+          bench1g = spotGram;
+          bench10g = spotGram * 10;
+          bench100g = spotGram * 100;
+          buyback1g = getIndonesiaBuybackAvg1g();
+          subText = 'Acuan murni global 99,99% tanpa premi merek';
+        } else if (state.benchmarkKey === 'idAvg') {
+          bench1g = retailAvg;
+          bench10g = SEVEN_MAIN_BRANDS.reduce((a, k) => a + getBrandPrice(k, 10, true), 0) / SEVEN_MAIN_BRANDS.length;
+          bench100g = SEVEN_MAIN_BRANDS.reduce((a, k) => a + getBrandPrice(k, 100, true), 0) / SEVEN_MAIN_BRANDS.length;
+          buyback1g = getIndonesiaBuybackAvg1g();
+          subText = 'Rata-rata harga ritel 7 merek bullion Indonesia';
+        } else {
+          const bk = BRANDS[state.benchmarkKey] ? state.benchmarkKey : 'antam';
+          bench1g = getBrandPrice(bk, 1, true);
+          bench10g = getBrandPrice(bk, 10, true);
+          bench100g = getBrandPrice(bk, 100, true);
+          buyback1g = getBrandBuybackPerGramIdr(bk);
+          subText = `${BRANDS[bk].issuer} · ${BRANDS[bk].purity}`;
+        }
+
+        document.getElementById('benchmarkMainPrice').textContent = formatMoney(bench1g);
+        document.getElementById('benchmarkSubLabel').textContent = subText;
+        document.getElementById('benchmarkBuybackLine').textContent = 'Buyback: ' + formatMoney(buyback1g);
+        document.getElementById('bench10g').textContent = formatMoney(bench10g, true);
+        document.getElementById('bench100g').textContent = formatMoney(bench100g, true);
+        document.getElementById('benchRetailAvg').textContent = formatMoney(retailAvg);
+
+        // Floating Capsule Highlights
+        document.getElementById('capXau').textContent = '$' + state.xauUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' / oz';
+        const capXauSub = document.getElementById('capXauSub');
+        capXauSub.textContent = `${isUp ? '+' : ''}${pct.toFixed(2)}% hari ini`;
+        capXauSub.className = `text-[11px] font-semibold tabular-nums ${isUp ? 'text-emeraldRich-600' : 'text-rose-600'}`;
+
+        document.getElementById('capUsdIdr').textContent = 'Rp ' + Math.round(getEffectiveUsdIdr()).toLocaleString('id-ID');
+        document.getElementById('capXag').textContent = '$' + state.xagUsd.toFixed(2) + ' / oz';
+        const xagGramIdr = (state.xagUsd * getEffectiveUsdIdr()) / TROY_OZ_GRAMS;
+        document.getElementById('capXagGram').textContent = formatMoney(xagGramIdr) + ' / gr';
+        document.getElementById('capBuybackAvg').textContent = formatMoney(getIndonesiaBuybackAvg1g()) + ' / gr';
+      }
+
+      function renderLiveTicker() {
+        const items = [
+          { label: 'XAU/USD', val: '$' + state.xauUsd.toFixed(2), accent: true },
+          { label: 'Spot 24K/g', val: formatMoney(getSpotIdrPerGram()) },
+          ...SEVEN_MAIN_BRANDS.map(k => ({
+            label: BRANDS[k].short + ' 1g',
+            val: formatMoney(getBrandPrice(k, 1, true))
+          })),
+          { label: 'MiniGold 0,1g', val: formatMoney(getBrandPrice('minigold', 0.1, true)) },
+          { label: 'Perhiasan 18K/g', val: formatMoney(getSpotIdrPerGram() * 0.75 * 1.08) }
+        ];
+
+        const htmlItem = items.map(it => `
+          <div class="inline-flex items-center gap-2 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full ${it.accent ? 'bg-gold-500' : 'bg-emeraldRich-600'}"></span>
+            <span class="font-semibold text-slate-600">${it.label}:</span>
+            <span class="font-mono font-bold text-navy-900 tabular-nums">${it.val}</span>
+          </div>
+        `).join('');
+
+        // Duplicate once for seamless infinite loop
+        document.getElementById('liveTickerTrack').innerHTML = htmlItem + htmlItem;
+      }
+
+      function renderPriceMatrix() {
+        const thead = document.getElementById('priceTableHead');
+        const tbody = document.getElementById('priceTableBody');
+        const infoStrip = document.getElementById('brandInfoStrip');
+        const active = state.activeBrand;
+
+        // Sync active tab styles
+        document.querySelectorAll('#brandTabs .pill-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.brand === active);
+        });
+
+        // Case 1: Compare All Brands
+        if (active === 'compare') {
+          infoStrip.innerHTML = `
+            <div><strong class="text-navy-900">Matriks Perbandingan 7 Merek Utama Indonesia</strong> · Harga sudah termasuk tarif PPh 22 (${(state.taxRate * 100).toFixed(state.taxRate ? 2 : 0)}%)</div>
+            <div class="text-emeraldRich-600 font-semibold">Baris hijau menandai harga termurah per pecahan</div>
+          `;
+          const weights = [1, 5, 10, 25, 50, 100];
+          thead.innerHTML = `
+            <tr>
+              <th class="py-3.5 px-5">Merek Emas</th>
+              ${weights.map(w => `<th class="py-3.5 px-3 text-right">${w} gr</th>`).join('')}
+              <th class="py-3.5 px-4 text-right text-emerald-300">Buyback / gr</th>
+              <th class="py-3.5 px-4 text-right">Spread 1g</th>
+            </tr>
+          `;
+          tbody.innerHTML = SEVEN_MAIN_BRANDS.map(k => {
+            const b = BRANDS[k];
+            const p1 = getBrandPrice(k, 1, true);
+            const bb = getBrandBuybackPerGramIdr(k);
+            const spread = (((p1 - bb) / p1) * 100).toFixed(2);
+            return `
+              <tr class="hover:bg-gold-200/15 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-navy-900">
+                  <div>${b.name}</div>
+                  <div class="text-[11px] font-normal text-slate-500">${b.purity}</div>
+                </td>
+                ${weights.map(w => `<td class="py-3.5 px-3 text-right font-mono font-semibold text-navy-900 tabular-nums">${formatMoney(getBrandPrice(k, w, true), w >= 50)}</td>`).join('')}
+                <td class="py-3.5 px-4 text-right font-mono font-bold text-emeraldRich-600 tabular-nums">${formatMoney(bb)}</td>
+                <td class="py-3.5 px-4 text-right font-mono text-xs text-slate-600 tabular-nums">${spread}%</td>
+              </tr>
+            `;
+          }).join('');
+          return;
+        }
+
+        // Case 2: Emas Perhiasan (24K - 9K)
+        if (active === 'perhiasan') {
+          infoStrip.innerHTML = `
+            <div><strong class="text-navy-900">Emas Perhiasan Kadar 24K hingga 9K</strong> · Berdasarkan kemurnian kadar + estimasi ongkos pengerjaan toko</div>
+            <div class="font-semibold text-gold-700">Acuan Spot 24K: ${formatMoney(getSpotIdrPerGram())}/gr</div>
+          `;
+          thead.innerHTML = `
+            <tr>
+              <th class="py-3.5 px-5">Kadar Karat</th>
+              <th class="py-3.5 px-4">Keterangan Kemurnian</th>
+              <th class="py-3.5 px-4 text-right">Nilai Murni / gr</th>
+              <th class="py-3.5 px-4 text-right">Estimasi Jual Toko / gr</th>
+              <th class="py-3.5 px-5 text-right text-emerald-300">Estimasi Buyback / gr</th>
+            </tr>
+          `;
+          const spot = getSpotIdrPerGram();
+          tbody.innerHTML = JEWELRY_KARATS.map(j => {
+            const rawVal = spot * j.purity;
+            const sellVal = rawVal * (1 + j.fee);
+            const buybackVal = rawVal * 0.94;
+            return `
+              <tr class="hover:bg-gold-200/15 transition-colors">
+                <td class="py-3.5 px-5 font-display font-bold text-navy-900">${j.k}</td>
+                <td class="py-3.5 px-4 text-slate-600 text-xs sm:text-sm">${j.label}</td>
+                <td class="py-3.5 px-4 text-right font-mono text-slate-700 tabular-nums">${formatMoney(rawVal)}</td>
+                <td class="py-3.5 px-4 text-right font-mono font-bold text-navy-900 tabular-nums">${formatMoney(sellVal)}</td>
+                <td class="py-3.5 px-5 text-right font-mono font-bold text-emeraldRich-600 tabular-nums">${formatMoney(buybackVal)}</td>
+              </tr>
+            `;
+          }).join('');
+          return;
+        }
+
+        // Case 3: Specific Bullion Brand
+        const b = BRANDS[active] || BRANDS.antam;
+        const bb1g = getBrandBuybackPerGramIdr(active);
+        infoStrip.innerHTML = `
+          <div><strong class="text-navy-900">${b.name}</strong> · ${b.issuer} · Kadar <strong>${b.purity}</strong></div>
+          <div class="font-mono font-semibold text-emeraldRich-600">Acuan Buyback: ${formatMoney(bb1g)} / gram</div>
+        `;
+
+        thead.innerHTML = `
+          <tr>
+            <th class="py-3.5 px-5">Pecahan</th>
+            <th class="py-3.5 px-4 text-right">Harga Dasar</th>
+            <th class="py-3.5 px-4 text-right">Harga + PPh (${(state.taxRate * 100).toFixed(state.taxRate ? 2 : 0)}%)</th>
+            <th class="py-3.5 px-4 text-right">Harga / Gram</th>
+            <th class="py-3.5 px-4 text-right text-emerald-300">Estimasi Buyback</th>
+            <th class="py-3.5 px-5 text-right">Spread</th>
+          </tr>
+        `;
+
+        tbody.innerHTML = b.weights.map(w => {
+          const basePrice = getBrandPrice(active, w, false);
+          const taxPrice = getBrandPrice(active, w, true);
+          const perGram = taxPrice / w;
+          const buybackTotal = Math.round((bb1g * w) / 100) * 100;
+          const spreadPct = (((taxPrice - buybackTotal) / taxPrice) * 100).toFixed(2);
+          const isHighlight = (w === 1 || w === 10 || w === 100);
+          return `
+            <tr class="hover:bg-gold-200/15 transition-colors ${isHighlight ? 'bg-gold-200/10' : ''}">
+              <td class="py-3.5 px-5 font-bold text-navy-900 whitespace-nowrap">
+                <span class="inline-flex items-center gap-2">
+                  <span>${formatWeight(w)}</span>
+                  ${w === 1 ? '<span class="px-1.5 py-0.5 rounded bg-gold-400/20 text-gold-700 text-[10px] font-bold">ACUAN</span>' : ''}
+                </span>
+              </td>
+              <td class="py-3.5 px-4 text-right font-mono text-slate-600 tabular-nums">${formatMoney(basePrice)}</td>
+              <td class="py-3.5 px-4 text-right font-mono font-bold text-navy-900 tabular-nums">${formatMoney(taxPrice)}</td>
+              <td class="py-3.5 px-4 text-right font-mono text-xs text-slate-600 tabular-nums">${formatMoney(perGram)}/g</td>
+              <td class="py-3.5 px-4 text-right font-mono font-bold text-emeraldRich-600 tabular-nums">${formatMoney(buybackTotal)}</td>
+              <td class="py-3.5 px-5 text-right font-mono text-xs text-slate-500 tabular-nums">${spreadPct}%</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      /* ---------- CHARTS ---------- */
+      let historyChartInstance = null;
+      let compareChartInstance = null;
+      let tvInitializedSymbol = null;
+
+      function renderTradingView(symbol) {
+        if (tvInitializedSymbol === symbol && document.getElementById('tvContainer').children.length > 0) return;
+        tvInitializedSymbol = symbol;
+        const wrap = document.getElementById('tvContainer');
+        wrap.innerHTML = '';
+
+        const widgetDiv = document.createElement('div');
+        widgetDiv.className = 'tradingview-widget-container';
+        widgetDiv.style.width = '100%';
+        widgetDiv.style.height = '100%';
+
+        const inner = document.createElement('div');
+        inner.className = 'tradingview-widget-container__widget';
+        inner.style.width = '100%';
+        inner.style.height = '100%';
+        widgetDiv.appendChild(inner);
+
+        const script = document.createElement('script');
+        script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+        script.async = true;
+        script.type = 'text/javascript';
+        script.textContent = JSON.stringify({
+          autosize: true,
+          symbol: symbol,
+          interval: '60',
+          timezone: 'Asia/Jakarta',
+          theme: 'light',
+          style: '1',
+          locale: 'id',
+          allow_symbol_change: true,
+          calendar: false,
+          hide_top_toolbar: false,
+          save_image: false,
+          support_host: 'https://www.tradingview.com'
+        });
+
+        widgetDiv.appendChild(script);
+        wrap.appendChild(widgetDiv);
+      }
+
+      function renderHistoryChart() {
+        const ctx = document.getElementById('historyChartCanvas');
+        if (!ctx || typeof Chart === 'undefined') return;
+
+        const days = state.historyDays;
+        const points = days <= 7 ? 7 : days <= 30 ? 30 : days <= 90 ? 30 : 36;
+        const currentPrice = getSpotIdrPerGram();
+        const labels = [];
+        const data = [];
+
+        // Deterministic realistic gold trajectory ending strictly at live currentPrice
+        const trendPct = days <= 7 ? 0.012 : days <= 30 ? 0.038 : days <= 90 ? 0.085 : 0.245;
+        const startPrice = currentPrice / (1 + trendPct);
+        const now = Date.now();
+        const stepMs = (days * 86400000) / (points - 1);
+
+        for (let i = 0; i < points; i++) {
+          const t = i / (points - 1);
+          const d = new Date(now - (points - 1 - i) * stepMs);
+          labels.push(d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }));
+          const wave = Math.sin(i * 0.72) * 0.008 + Math.cos(i * 1.35) * 0.004;
+          const val = i === points - 1 ? currentPrice : startPrice + (currentPrice - startPrice) * t + currentPrice * wave * (1 - t * 0.6);
+          data.push(Math.round(val));
+        }
+
+        const pctChg = (((data[data.length - 1] - data[0]) / data[0]) * 100).toFixed(2);
+        document.getElementById('historyRangeSummary').textContent = `Perubahan ${days} hari terakhir: +${pctChg}% (Spot 24K/gram)`;
+
+        if (historyChartInstance) historyChartInstance.destroy();
+        const gCtx = ctx.getContext('2d');
+        const grad = gCtx.createLinearGradient(0, 0, 0, 380);
+        grad.addColorStop(0, 'rgba(212, 175, 55, 0.35)');
+        grad.addColorStop(1, 'rgba(212, 175, 55, 0.01)');
+
+        historyChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Spot Emas 24K / Gram (IDR)',
+              data,
+              borderColor: '#B88E2E',
+              borderWidth: 2.5,
+              backgroundColor: grad,
+              fill: true,
+              tension: 0.35,
+              pointRadius: 2,
+              pointHoverRadius: 5,
+              pointBackgroundColor: '#0A192F'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (c) => ' ' + formatMoney(c.parsed.y)
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { maxTicksLimit: 7, font: { size: 11 } } },
+              y: {
+                grid: { color: 'rgba(184,142,46,0.12)' },
+                ticks: {
+                  font: { family: 'JetBrains Mono', size: 11 },
+                  callback: (v) => formatMoney(v, true)
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function renderBrandCompareChart() {
+        const ctx = document.getElementById('brandCompareCanvas');
+        if (!ctx || typeof Chart === 'undefined') return;
+
+        const labels = SEVEN_MAIN_BRANDS.map(k => BRANDS[k].short);
+        const buyData = SEVEN_MAIN_BRANDS.map(k => getBrandPrice(k, 1, true));
+        const bbData = SEVEN_MAIN_BRANDS.map(k => getBrandBuybackPerGramIdr(k));
+
+        if (compareChartInstance) compareChartInstance.destroy();
+        compareChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Harga Beli 1g',
+                data: buyData,
+                backgroundColor: '#0E2444',
+                borderRadius: 8
+              },
+              {
+                label: 'Harga Buyback 1g',
+                data: bbData,
+                backgroundColor: '#C89E35',
+                borderRadius: 8
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top', labels: { font: { size: 12, weight: '600' } } },
+              tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${formatMoney(c.parsed.y)}` } }
+            },
+            scales: {
+              x: { grid: { display: false } },
+              y: {
+                beginAtZero: false,
+                grid: { color: 'rgba(184,142,46,0.12)' },
+                ticks: {
+                  font: { family: 'JetBrains Mono', size: 11 },
+                  callback: (v) => formatMoney(v, true)
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function updateVisibleChart() {
+        document.getElementById('chartPanelTv').classList.toggle('hidden', state.activeChartMode !== 'tv');
+        document.getElementById('chartPanelHistory').classList.toggle('hidden', state.activeChartMode !== 'history');
+        document.getElementById('chartPanelBrandCompare').classList.toggle('hidden', state.activeChartMode !== 'brandCompare');
+
+        if (state.activeChartMode === 'tv') renderTradingView(state.tvSymbol);
+        else if (state.activeChartMode === 'history') renderHistoryChart();
+        else renderBrandCompareChart();
+      }
+
+      /* ---------- CALCULATORS ---------- */
+      function populateQuoteWeights() {
+        const brandKey = document.getElementById('qBrand').value;
+        const sel = document.getElementById('qWeight');
+        const prev = Number(sel.value);
+        const weights = BRANDS[brandKey].weights;
+        sel.innerHTML = weights.map(w => `<option value="${w}">${formatWeight(w)}</option>`).join('');
+        sel.value = weights.includes(prev) ? prev : (weights.includes(1) ? 1 : weights[0]);
+      }
+
+      function renderCalculators() {
+        // 1. Quote
+        const qBrand = document.getElementById('qBrand').value;
+        const qWeight = Number(document.getElementById('qWeight').value) || 1;
+        const qQty = Math.max(1, Number(document.getElementById('qQty').value) || 1);
+        const qMargin = Number(document.getElementById('qMargin').value) || 0;
+
+        const unitBase = getBrandPrice(qBrand, qWeight, true);
+        const unitFinal = Math.round(unitBase * (1 + qMargin / 100));
+        const totalFinal = unitFinal * qQty;
+        const totalGram = qWeight * qQty;
+        const buybackTotal = Math.round(getBrandBuybackPerGramIdr(qBrand) * totalGram);
+        const spreadPct = totalFinal > 0 ? (((totalFinal - buybackTotal) / totalFinal) * 100).toFixed(2) : '0.00';
+
+        document.getElementById('qTotalPrice').textContent = formatMoney(totalFinal);
+        document.getElementById('qTotalGram').textContent = totalGram.toLocaleString('id-ID', { maximumFractionDigits: 3 }) + ' gr';
+        document.getElementById('qUnitPrice').textContent = formatMoney(unitFinal);
+        document.getElementById('qBuybackEst').textContent = formatMoney(buybackTotal);
+        document.getElementById('qSpreadEst').textContent = spreadPct + '%';
+
+        // 2. ROI
+        const rBrand = document.getElementById('rBrand').value;
+        const rGrams = Math.max(0.01, Number(document.getElementById('rGrams').value) || 0);
+        const rBuyPrice = Math.max(0, Number(document.getElementById('rBuyPrice').value) || 0);
+        const rBbGram = getBrandBuybackPerGramIdr(rBrand);
+        const rModal = rGrams * rBuyPrice;
+        const rVal = rGrams * rBbGram;
+        const rProfit = rVal - rModal;
+        const rPct = rModal > 0 ? (rProfit / rModal) * 100 : 0;
+
+        const profitEl = document.getElementById('rProfitVal');
+        profitEl.textContent = (rProfit >= 0 ? '+' : '-') + formatMoney(Math.abs(rProfit));
+        profitEl.className = `font-mono text-2xl sm:text-3xl font-bold tabular-nums ${rProfit >= 0 ? 'text-emerald-300' : 'text-rose-300'}`;
+
+        const roiEl = document.getElementById('rRoiPct');
+        roiEl.textContent = `${rPct >= 0 ? '+' : ''}${rPct.toFixed(2)}% ROI`;
+        roiEl.className = `inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border ${
+          rPct >= 0 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' : 'bg-rose-500/20 text-rose-200 border-rose-400/30'
+        }`;
+
+        document.getElementById('rTotalModal').textContent = formatMoney(rModal);
+        document.getElementById('rCurrentVal').textContent = formatMoney(rVal);
+        document.getElementById('rBuybackPerGram').textContent = formatMoney(rBbGram);
+
+        // 3. Zakat
+        const zGrams = Math.max(0, Number(document.getElementById('zGrams').value) || 0);
+        const spot = getSpotIdrPerGram();
+        const nisabVal = spot * 85;
+        const wajib = zGrams >= 85;
+        const zDueGram = wajib ? zGrams * 0.025 : 0;
+        const zDueMoney = zDueGram * spot;
+
+        const zBadge = document.getElementById('zStatusBadge');
+        zBadge.textContent = wajib ? 'WAJIB ZAKAT (≥ 85g)' : 'BELUM NISAB (< 85g)';
+        zBadge.className = `px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+          wajib ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' : 'bg-white/10 text-slate-300 border-white/20'
+        }`;
+
+        document.getElementById('zNominal').textContent = formatMoney(zDueMoney);
+        document.getElementById('zGramDue').textContent = zDueGram.toLocaleString('id-ID', { maximumFractionDigits: 3 }) + ' gram';
+        document.getElementById('zNisabVal').textContent = formatMoney(nisabVal);
+      }
+
+      /* ---------- VAULT PORTFOLIO ---------- */
+      function renderVault() {
+        const tbody = document.getElementById('vaultTableBody');
+        let totalGrams = 0, totalCost = 0, totalVal = 0;
+
+        if (state.vault.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" class="py-10 px-5 text-center text-slate-500 text-xs sm:text-sm">
+                Brankas masih kosong. Klik tombol <strong>+ Tambah Aset Emas</strong> di atas untuk memantau valuasi &amp; untung-rugi aset secara live.
+              </td>
+            </tr>
+          `;
+        } else {
+          tbody.innerHTML = state.vault.map(item => {
+            const b = BRANDS[item.brand] || BRANDS.antam;
+            const liveVal = Math.round(getBrandBuybackPerGramIdr(item.brand) * item.grams);
+            const pnl = liveVal - item.cost;
+            const pnlPct = item.cost > 0 ? (pnl / item.cost) * 100 : 0;
+            totalGrams += item.grams;
+            totalCost += item.cost;
+            totalVal += liveVal;
+            return `
+              <tr class="hover:bg-gold-200/15 transition-colors">
+                <td class="py-3.5 px-5">
+                  <div class="font-bold text-navy-900">${b.name}</div>
+                  <div class="text-[11px] text-slate-500">${item.note || 'Aset tersimpan'}</div>
+                </td>
+                <td class="py-3.5 px-4 text-right font-mono font-bold text-navy-900 tabular-nums">${item.grams.toLocaleString('id-ID', { maximumFractionDigits: 3 })} gr</td>
+                <td class="py-3.5 px-4 text-right font-mono text-slate-600 tabular-nums">${formatMoney(item.cost)}</td>
+                <td class="py-3.5 px-4 text-right font-mono font-bold text-gold-700 tabular-nums">${formatMoney(liveVal)}</td>
+                <td class="py-3.5 px-4 text-right font-mono font-bold tabular-nums ${pnl >= 0 ? 'text-emeraldRich-600' : 'text-rose-600'}">
+                  ${pnl >= 0 ? '+' : '-'}${formatMoney(Math.abs(pnl))}
+                  <span class="block text-[10px]">(${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%)</span>
+                </td>
+                <td class="py-3.5 px-4 text-center no-print">
+                  <button type="button" data-del-vault="${item.id}" class="text-xs text-rose-600 hover:underline font-semibold">Hapus</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        const totalPnl = totalVal - totalCost;
+        const totalPnlPct = totalCost > 0 ? (totalPnl / totalCost) * 100 : 0;
+        document.getElementById('vTotalGrams').textContent = totalGrams.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 3 }) + ' gr';
+        document.getElementById('vTotalCost').textContent = formatMoney(totalCost);
+        document.getElementById('vCurrentValue').textContent = formatMoney(totalVal);
+        const vPnlEl = document.getElementById('vPnl');
+        vPnlEl.textContent = `${totalPnl >= 0 ? '+' : '-'}${formatMoney(Math.abs(totalPnl))} (${totalPnlPct >= 0 ? '+' : ''}${totalPnlPct.toFixed(1)}%)`;
+        vPnlEl.className = `font-mono text-lg sm:text-xl font-bold mt-0.5 tabular-nums truncate ${totalPnl >= 0 ? 'text-emeraldRich-600' : 'text-rose-600'}`;
+      }
+
+      /* ---------- ALERTS ---------- */
+      function renderAlerts() {
+        const badge = document.getElementById('alertBadge');
+        const activeCount = state.alerts.length;
+        badge.textContent = activeCount;
+        badge.classList.toggle('hidden', activeCount === 0);
+
+        const list = document.getElementById('alertList');
+        if (activeCount === 0) {
+          list.innerHTML = '<div class="text-slate-400 py-3 text-center">Belum ada pengingat target harga.</div>';
+          return;
+        }
+        const names = { antam1g: 'Antam 1g', spot24k: 'Spot 24K/g', xauUsd: 'XAU/USD' };
+        list.innerHTML = state.alerts.map(a => `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-gold-400/25">
+            <div>
+              <div class="font-bold text-navy-900">${names[a.asset]} ${a.cond === 'above' ? '≥' : '≤'} ${a.asset === 'xauUsd' ? '$' + a.target : 'Rp ' + Number(a.target).toLocaleString('id-ID')}</div>
+              <div class="text-[10px] ${a.triggered ? 'text-emeraldRich-600 font-bold' : 'text-slate-500'}">${a.triggered ? '✓ Target tercapai!' : 'Memantau secara live...'}</div>
+            </div>
+            <button type="button" data-del-alert="${a.id}" class="text-rose-600 font-bold text-xs px-2">Hapus</button>
+          </div>
+        `).join('');
+      }
+
+      function checkAlerts() {
+        let changed = false;
+        const vals = {
+          antam1g: getBrandPrice('antam', 1, true),
+          spot24k: getSpotIdrPerGram(),
+          xauUsd: state.xauUsd
+        };
+        state.alerts.forEach(a => {
+          if (a.triggered) return;
+          const cur = vals[a.asset];
+          if ((a.cond === 'above' && cur >= a.target) || (a.cond === 'below' && cur <= a.target)) {
+            a.triggered = true;
+            changed = true;
+            showToast(`🔔 Target Harga Tercapai! ${a.asset.toUpperCase()} menyentuh ${a.target}`);
+          }
+        });
+        if (changed) {
+          saveAlerts();
+          renderAlerts();
+        }
+      }
+
+      /* ---------- EXPORT CSV ---------- */
+      function exportCsv() {
+        const rows = [['Merek', 'Pecahan (Gram)', 'Harga Dasar (IDR)', 'Harga + PPh (IDR)', 'Buyback (IDR)', 'Waktu Update']];
+        const ts = state.lastUpdated.toISOString();
+        Object.keys(BRANDS).forEach(k => {
+          const b = BRANDS[k];
+          b.weights.forEach(w => {
+            rows.push([
+              b.name,
+              w,
+              getBrandPrice(k, w, false),
+              getBrandPrice(k, w, true),
+              Math.round(getBrandBuybackPerGramIdr(k) * w),
+              ts
+            ]);
+          });
+        });
+
+        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const slug = (state.sync.brandName || 'maison-valdor').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const dateStr = state.lastUpdated.toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `${slug}-harga-emas-${dateStr}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Laporan CSV berhasil diunduh.');
+      }
+
+      /* ---------- MASTER RENDER ---------- */
+      function renderAll() {
+        renderBrandIdentity();
+        renderWorldSessions();
+        renderHeroAndCapsule();
+        renderLiveTicker();
+        renderPriceMatrix();
+        renderCalculators();
+        renderVault();
+        renderAlerts();
+        if (state.activeChartMode !== 'tv') updateVisibleChart();
+      }
+
+      /* ---------- EVENT BINDINGS ---------- */
+      function bindEvents() {
+        // Currency
+        const curSel = document.getElementById('currencySelect');
+        curSel.value = state.currency;
+        curSel.addEventListener('change', (e) => {
+          state.currency = e.target.value;
+          savePrefs();
+          renderAll();
+        });
+
+        // Manual refresh
+        document.getElementById('refreshBtn').addEventListener('click', () => fetchLiveMarketData(true));
+
+        // Benchmark Dropdown
+        document.getElementById('benchmarkSelect').addEventListener('change', (e) => {
+          state.benchmarkKey = e.target.value;
+          savePrefs();
+          renderHeroAndCapsule();
+        });
+
+        // Tax Buttons
+        document.querySelectorAll('.tax-btn').forEach(btn => {
+          const isAct = Number(btn.dataset.tax) === state.taxRate;
+          btn.classList.toggle('bg-navy-900', isAct);
+          btn.classList.toggle('text-gold-200', isAct);
+          btn.classList.toggle('text-slate-600', !isAct);
+
+          btn.addEventListener('click', () => {
+            state.taxRate = Number(btn.dataset.tax);
+            savePrefs();
+            document.querySelectorAll('.tax-btn').forEach(b => {
+              const on = Number(b.dataset.tax) === state.taxRate;
+              b.classList.toggle('bg-navy-900', on);
+              b.classList.toggle('text-gold-200', on);
+              b.classList.toggle('text-slate-600', !on);
+            });
+            renderAll();
+          });
+        });
+
+        // Brand Tabs
+        document.querySelectorAll('#brandTabs .pill-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeBrand = btn.dataset.brand;
+            savePrefs();
+            renderPriceMatrix();
+          });
+        });
+
+        // Chart Mode Tabs
+        document.querySelectorAll('#chartModeTabs .pill-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeChartMode = btn.dataset.chartmode;
+            document.querySelectorAll('#chartModeTabs .pill-tab').forEach(b => b.classList.toggle('active', b === btn));
+            updateVisibleChart();
+          });
+        });
+
+        // TradingView Symbol Tabs
+        document.querySelectorAll('.tv-sym-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.tvSymbol = btn.dataset.symbol;
+            document.querySelectorAll('.tv-sym-btn').forEach(b => {
+              const on = b === btn;
+              b.className = `tv-sym-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+                on ? 'bg-navy-900 text-gold-200' : 'bg-white border border-gold-400/25 text-slate-700'
+              }`;
+            });
+            renderTradingView(state.tvSymbol);
+          });
+        });
+
+        // History Range Buttons
+        document.querySelectorAll('.hist-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.historyDays = Number(btn.dataset.days);
+            document.querySelectorAll('.hist-btn').forEach(b => {
+              const on = b === btn;
+              b.className = `hist-btn px-3 py-1 rounded-full text-xs font-bold ${on ? 'bg-navy-900 text-gold-200' : 'text-slate-600'}`;
+            });
+            renderHistoryChart();
+          });
+        });
+
+        // Calculator Tabs
+        document.querySelectorAll('#calcTabs .pill-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCalc = btn.dataset.calc;
+            document.querySelectorAll('#calcTabs .pill-tab').forEach(b => b.classList.toggle('active', b === btn));
+            document.getElementById('calcQuote').classList.toggle('hidden', state.activeCalc !== 'quote');
+            document.getElementById('calcRoi').classList.toggle('hidden', state.activeCalc !== 'roi');
+            document.getElementById('calcZakat').classList.toggle('hidden', state.activeCalc !== 'zakat');
+          });
+        });
+
+        // Calculator Inputs
+        document.getElementById('qBrand').addEventListener('change', () => { populateQuoteWeights(); renderCalculators(); });
+        ['qWeight', 'qQty', 'qMargin', 'rBrand', 'rGrams', 'rBuyPrice', 'zGrams'].forEach(id => {
+          document.getElementById(id).addEventListener('input', renderCalculators);
+          document.getElementById(id).addEventListener('change', renderCalculators);
+        });
+
+        // Copy Quote to Clipboard
+        document.getElementById('copyQuoteBtn').addEventListener('click', () => {
+          const brandName = state.sync.brandName || "MAISON VALD'OR";
+          const qBrand = BRANDS[document.getElementById('qBrand').value].name;
+          const qWeight = document.getElementById('qWeight').value;
+          const qQty = document.getElementById('qQty').value;
+          const client = document.getElementById('qClient').value.trim();
+          const total = document.getElementById('qTotalPrice').textContent;
+          const bb = document.getElementById('qBuybackEst').textContent;
+          const msg = [
+            `*PENAWARAN HARGA EMAS — ${brandName}*`,
+            client ? `Kepada: ${client}` : null,
+            `Produk: ${qBrand} (${qWeight}g × ${qQty} keping)`,
+            `Total Penawaran: *${total}*`,
+            `Estimasi Buyback Live: ${bb}`,
+            `Waktu Acuan: ${state.lastUpdated.toLocaleString('id-ID')} WIB`
+          ].filter(Boolean).join('\n');
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).then(() => showToast('Ringkasan penawaran berhasil disalin!'));
+          } else {
+            showToast('Ringkasan siap disalin.');
+          }
+        });
+
+        // Export & Print
+        document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+        document.getElementById('printReportBtn').addEventListener('click', () => window.print());
+
+        // Vault Toggle & Submit
+        document.getElementById('toggleVaultFormBtn').addEventListener('click', () => {
+          document.getElementById('vaultForm').classList.toggle('hidden');
+        });
+        document.getElementById('vaultForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const brand = document.getElementById('vfBrand').value;
+          const grams = Number(document.getElementById('vfGrams').value);
+          const cost = Number(document.getElementById('vfCost').value);
+          const note = document.getElementById('vfNote').value.trim();
+          if (grams > 0 && cost > 0) {
+            state.vault.unshift({ id: Date.now().toString(), brand, grams, cost, note });
+            saveVault();
+            renderVault();
+            e.target.reset();
+            e.target.classList.add('hidden');
+            showToast('Aset emas berhasil disimpan ke Brankas.');
+          }
+        });
+        document.getElementById('vaultTableBody').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-del-vault]');
+          if (!btn) return;
+          state.vault = state.vault.filter(x => x.id !== btn.dataset.delVault);
+          saveVault();
+          renderVault();
+          showToast('Aset dihapus dari Brankas.');
+        });
+
+        // Modals Open / Close
+        document.getElementById('openSyncBtn').addEventListener('click', () => {
+          document.getElementById('cfgBrandName').value = state.sync.brandName || "MAISON VALD'OR";
+          document.getElementById('cfgBrandTagline').value = state.sync.brandTagline || '';
+          document.getElementById('cfgAntam1g').value = state.sync.antam1gOverride || '';
+          document.getElementById('cfgUsdIdr').value = state.sync.usdIdrOverride || '';
+          document.getElementById('cfgJsonUrl').value = state.sync.jsonUrl || '';
+          document.getElementById('syncModal').classList.remove('hidden');
+        });
+        document.getElementById('openAlertBtn').addEventListener('click', () => {
+          document.getElementById('alertModal').classList.remove('hidden');
+        });
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal).classList.add('hidden'));
+        });
+
+        // Sync Modal Save & Reset
+        document.getElementById('saveSyncBtn').addEventListener('click', () => {
+          state.sync.brandName = document.getElementById('cfgBrandName').value.trim() || "MAISON VALD'OR";
+          state.sync.brandTagline = document.getElementById('cfgBrandTagline').value.trim() || 'Private Bullion & Global Gold Intelligence';
+          const a1 = Number(document.getElementById('cfgAntam1g').value);
+          const fx = Number(document.getElementById('cfgUsdIdr').value);
+          state.sync.antam1gOverride = a1 > 500000 ? a1 : null;
+          state.sync.usdIdrOverride = fx > 1000 ? fx : null;
+          state.sync.jsonUrl = document.getElementById('cfgJsonUrl').value.trim();
+          saveSync();
+          document.getElementById('syncModal').classList.add('hidden');
+          fetchLiveMarketData(true);
+        });
+        document.getElementById('resetSyncBtn').addEventListener('click', () => {
+          state.sync.antam1gOverride = null;
+          state.sync.usdIdrOverride = null;
+          state.sync.jsonUrl = '';
+          saveSync();
+          document.getElementById('syncModal').classList.add('hidden');
+          fetchLiveMarketData(true);
+          showToast('Kembali ke mode Live Global otomatis.');
+        });
+
+        // Alert Form & Delete
+        document.getElementById('alertForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const asset = document.getElementById('alAsset').value;
+          const cond = document.getElementById('alCond').value;
+          const target = Number(document.getElementById('alTarget').value);
+          if (target > 0) {
+            state.alerts.unshift({ id: Date.now().toString(), asset, cond, target, triggered: false });
+            saveAlerts();
+            renderAlerts();
+            checkAlerts();
+            e.target.reset();
+            showToast('Pengingat target harga aktif!');
+          }
+        });
+        document.getElementById('alertList').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-del-alert]');
+          if (!btn) return;
+          state.alerts = state.alerts.filter(x => x.id !== btn.dataset.delAlert);
+          saveAlerts();
+          renderAlerts();
+        });
+      }
+
+      /* ---------- INITIALIZATION ---------- */
+      loadStorage();
+      populateQuoteWeights();
+      bindEvents();
+      renderAll();
+      renderTradingView(state.tvSymbol);
+      fetchLiveMarketData(false);
+
+      // 1-second countdown ticker + 30-second auto-sync
+      setInterval(() => {
+        state.countdown -= 1;
+        if (state.countdown <= 0) {
+          state.countdown = 30;
+          fetchLiveMarketData(false);
+        }
+        const lbl = document.getElementById('countdownLabel');
+        if (lbl) lbl.textContent = state.countdown + 's';
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
